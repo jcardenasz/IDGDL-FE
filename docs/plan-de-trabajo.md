@@ -31,3 +31,17 @@ Lo que espera una decisión de una persona, una línea cada una.
   - A 390 px de ancho no hay desplazamiento horizontal y el menú se recoge en «Menú».
   - `lang="es"`, título, descripción y `<meta name="robots" content="noindex">`.
   - https://idl-dotaciones.com abre la versión nueva.
+
+### [ ] T2. Ajustes de la prueba: hover, botones simples, ícono de tema y WhatsApp
+
+- Qué: correcciones que pidió el usuario al ver la prueba publicada.
+- Por qué: la mayoría de botones no reaccionan al cursor, hay enlaces subrayados que hacen de botón y el
+  ícono del tema no cambia.
+- Termina cuando:
+  - Todo botón y enlace con forma de botón cambia al pasar el cursor y al tener foco.
+  - Los enlaces subrayados que hacen de botón («Cotizar», «Cotizar por tallas», «Cómo llegar») son
+    botones simples, sin subrayado.
+  - El ícono del botón de tema cambia entre luna y sol según el modo.
+  - El botón WhatsApp del menú se vuelve verde (#1F7A45, texto blanco) al pasar el cursor, y el botón
+    flotante responde (se eleva y aclara).
+  - Build, pruebas y `npm audit --omit=dev` sin altas ni críticas; sin desborde horizontal a 390 px.
