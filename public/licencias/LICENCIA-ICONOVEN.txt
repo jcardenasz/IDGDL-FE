@@ -1,0 +1,23 @@
+Íconos de IconOven, estilo Stroke (https://iconoven.com), descargados el 2026-12-28 desde
+https://iconoven.com/icons/svg/<nombre>.svg
+
+Archivos originales en original/: hard-hat, face-shield-med, safety-goggles, ear-protection,
+respirator, glove, safety-vest, hiking-boots.
+
+Modificaciones para Induguantes del Llano (archivos en esta carpeta):
+- ear-protection: se quitó el círculo exterior y se amplió el dibujo, porque va dentro del círculo azul de la marca.
+- hiking-boots: se agregó la línea de puntera de acero para representar una bota de seguridad.
+- caretas.svg ya no viene de IconOven: es un dibujo propio para IDL (cabeza de perfil rellena, banda y visor semitransparente).
+- Todos: el grosor de trazo lo define la página (se quitó el stroke-width de cada trazo).
+
+---
+
+MIT License
+
+Copyright (c) 2026 Appic Marketing LLC (IconOven)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

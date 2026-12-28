@@ -1,3 +1,43 @@
-@import "tailwindcss/preflight";
-@tailwind utilities;
-@import "tailwindcss";
+/* Variables de tema: el diseño aprobado, claro y oscuro. `data-tema` va en <html>. */
+:root {
+  --bg: #FFFFFF; --soft: #F1F4F8; --slot: #E3EAF4; --slot2: #E1E8F1; --slot3: #E9EEF5;
+  --line: #DCE3EC; --line-strong: #C2CCD8; --ink: #0E2340; --muted: #5B6573; --link: #1B4F8F;
+  --header: #0E2340; --error: #B42318;
+}
+:root[data-tema="oscuro"] {
+  --bg: #0B1628; --soft: #0F1E35; --slot: #1A2B45; --slot2: #1C2E49; --slot3: #172840;
+  --line: #22354F; --line-strong: #34496A; --ink: #E3ECF7; --muted: #A3B1C6; --link: #8DB8E8;
+  --error: #FDA29B; color-scheme: dark;
+}
+
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 'Mona Sans', system-ui, sans-serif;
+}
+app-root { display: block; }
+a { color: var(--link); }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid #F2B705; outline-offset: 2px; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea { background: var(--bg); color: var(--ink); }
+
+/* Piezas compartidas por varias secciones */
+.h1, .h2 { margin: 0; font-family: 'Hubot Sans', 'Mona Sans', sans-serif; font-weight: 800; }
+.h1 { font-size: 56px; line-height: 1.04; letter-spacing: -0.015em; }
+.h2 { font-size: 36px; line-height: 1.08; }
+.sec { max-width: 1240px; margin: 0 auto; padding: 88px 24px; }
+.foto { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.solo-movil { display: none; }
+
+@media (max-width: 760px) {
+  .nav-desk, .solo-desk { display: none !important; }
+  .solo-movil { display: flex; }
+  .sec { padding-top: 56px !important; padding-bottom: 56px !important; }
+  .h1 { font-size: 34px !important; }
+  .h2 { font-size: 28px !important; }
+  .cab { column-gap: 12px !important; }
+  .cab img { width: 140px !important; height: 42px !important; }
+  .hero-in { padding-top: 64px !important; }
+  .senales > div { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important; }
+  .lista-cat .foto { flex-basis: 64px !important; height: 64px !important; }
+}

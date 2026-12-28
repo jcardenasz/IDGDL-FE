@@ -1,0 +1,20 @@
+:host { display: block; position: sticky; top: 0; z-index: 5; background: var(--header); border-bottom: 1px solid rgba(255,255,255,.1); }
+
+.nav-band .l { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 72px; padding: 0 12px; border: 0; background: transparent; color: #C9D4E3; font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; transition: color .18s ease; }
+.nav-band .l::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 4px; border-radius: 0 0 3px 3px; background: #F2B705; transform: scaleY(0); transform-origin: top; transition: transform .2s ease; }
+.nav-band .l:hover, .nav-band .l:focus-visible, .nav-band .l.on { color: #FFFFFF; }
+.nav-band .l:hover::before, .nav-band .l:focus-visible::before, .nav-band .l.on::before { transform: scaleY(1); }
+.cab .cta { transition: background-color .18s ease, transform .18s ease; }
+.cab .cta:hover { background: #FFD23F; transform: translateY(-1px); }
+.cab .btn-band { transition: background-color .18s ease, border-color .18s ease; }
+.cab .btn-band:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
+.panel-movil a { color: var(--ink); }
+
+/* El icono de tema sigue a data-tema de <html>, que existe antes de que cargue Angular. */
+.i-oscuro { display: none; }
+:root[data-tema="oscuro"] .i-claro { display: none; }
+:root[data-tema="oscuro"] .i-oscuro { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-band .l, .nav-band .l::before, .cab .cta, .cab .btn-band { transition: none; }
+}

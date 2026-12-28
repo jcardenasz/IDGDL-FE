@@ -7,7 +7,7 @@ Se reescribe al cerrar cada sesión, hasta 60 líneas. Los relevos anteriores es
 
 ## Estado
 
-Estructura instalada; en curso la versión de prueba (T1) con el diseño nuevo.
+Portada nueva construida en `rediseno` (prerender estático en `dist/IDGDL-FE/browser`); falta publicarla en Cloudflare Pages (T1).
 
 ## Qué está desplegado
 
@@ -19,7 +19,7 @@ Nada todavía. idl-dotaciones.com muestra la página de parqueo de Spaceship.
 
 ## Ramas
 
-- `rediseno`: la versión nueva (T1).
+- `rediseno`: la versión nueva (T1), con la portada hecha y sin publicar.
 
 ## Avisos
 
