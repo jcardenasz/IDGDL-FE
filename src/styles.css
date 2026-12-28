@@ -41,3 +41,34 @@ input, select, textarea { background: var(--bg); color: var(--ink); }
   .senales > div { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important; }
   .lista-cat .foto { flex-basis: 64px !important; height: 64px !important; }
 }
+
+/* Botones: el color vive en clases para que :hover pueda cambiarlo (el estilo en línea lo impediría). */
+.btn, .tab, .wa-float { transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid transparent; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn-blue, a.btn-blue:hover { background: #1B4F8F; color: #FFFFFF; }
+.btn-blue:hover { background: #163F73; }
+.btn-amber, a.btn-amber:hover { background: #F2B705; color: #0E2340; font-weight: 700; }
+.btn-amber:hover { background: #FFD23F; transform: translateY(-1px); }
+.btn-ghost, a.btn-ghost:hover { border-color: rgba(255,255,255,.7); color: #FFFFFF; }
+.btn-ghost:hover { background: rgba(255,255,255,.12); border-color: #FFFFFF; }
+.btn-line, a.btn-line:hover { height: 40px; padding: 0 16px; border-color: var(--link); background: transparent; color: var(--link); }
+.btn-line:hover { background: color-mix(in srgb, var(--link) 12%, transparent); border-color: var(--ink); }
+.btn-wa, a.btn-wa:hover, .btn-head-wa:hover { background: #1F7A45; color: #FFFFFF; }
+.btn-wa:hover { background: #23904F; }
+.btn-head-wa, a.btn-head-wa { border-color: rgba(255,255,255,.22); background: transparent; color: #FFFFFF; }
+.btn-head-wa:hover, .btn-head-wa:focus-visible { background: #1F7A45; border-color: #1F7A45; color: #FFFFFF; }
+.tab { height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; }
+.tab:hover { background: color-mix(in srgb, var(--link) 12%, transparent); }
+.tab.on { background: #1B4F8F; color: #FFFFFF; }
+.tab.on:hover { background: #163F73; }
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 6; width: 56px; height: 56px; border-radius: 28px; background: #1F7A45; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(14,35,64,.3); }
+.wa-float:hover { background: #23904F; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(14,35,64,.4); }
+
+/* El ícono de tema sigue a data-tema de <html>, que existe antes de que cargue Angular. */
+.i-oscuro { display: none; }
+:root[data-tema="oscuro"] .i-claro { display: none; }
+:root[data-tema="oscuro"] .i-oscuro { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .tab, .wa-float { transition: none; }
+}

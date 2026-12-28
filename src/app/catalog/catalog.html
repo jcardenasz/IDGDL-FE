@@ -7,7 +7,7 @@
       </div>
       <div role="tablist" aria-label="Líneas de productos" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--soft); border-radius: 8px">
         @for (t of tabs; track t.key) {
-          <button type="button" role="tab" [attr.aria-selected]="tab() === t.key" (click)="tab.set(t.key)" [style.background]="tab() === t.key ? '#1B4F8F' : 'transparent'" [style.color]="tab() === t.key ? '#FFFFFF' : 'var(--ink)'" style="height: 44px; padding: 0 16px; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer">{{ t.label }}</button>
+          <button type="button" role="tab" [attr.aria-selected]="tab() === t.key" (click)="tab.set(t.key)" class="tab" [class.on]="tab() === t.key">{{ t.label }}</button>
         }
       </div>
     </div>
@@ -19,7 +19,7 @@
             <article style="display: flex; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line)">
               <div class="foto" style="flex: 0 0 96px; height: 96px; border-radius: 50%; background: var(--slot); font-size: 12px">Foto</div>
               <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px"><h3 style="margin: 0; font-size: 19px; font-weight: 700">{{ i.title }}</h3><p style="margin: 0; color: var(--muted)">{{ i.text }}</p></div>
-              <a [href]="i.href" style="font-weight: 600; white-space: nowrap; padding: 12px 0">{{ i.cta }}</a>
+              <a [href]="i.href" class="btn btn-line" style="white-space: nowrap">{{ i.cta }}</a>
             </article>
           }
         </div>

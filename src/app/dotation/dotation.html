@@ -43,11 +43,11 @@
 </table>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<button type="button" (click)="addRow()" style="height: 44px; padding: 0 16px; border: 1px dashed var(--link); border-radius: 6px; background: var(--bg); color: var(--link); font-weight: 600; cursor: pointer">Agregar otra prenda o calzado</button>
+<button type="button" (click)="addRow()" class="btn btn-line" style="border-style: dashed; height: 44px">Agregar otra prenda o calzado</button>
 <label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" [checked]="embroidery()" (change)="embroidery.set(!embroidery())" style="width: 20px; height: 20px; accent-color: #1B4F8F">Bordar el logo de mi empresa</label>
 </div>
 <p style="margin: 0; font-size: 14px; color: var(--muted)">Pantalones: dama 8 a 22, caballero 28 a 44. Calzado: indique la talla en el detalle.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#contacto" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 6px; background: #1B4F8F; color: #FFFFFF; text-decoration: none; font-weight: 600">Cotizar esta dotación</a><a [href]="whatsapp()" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border-radius: 8px; background: #1F7A45; color: #FFFFFF; text-decoration: none; font-weight: 650; padding: 0 22px; border-radius: 6px; font-weight: 600"><app-wa-icon />Enviar por WhatsApp</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#contacto" class="btn btn-blue" style="height: 48px; padding: 0 22px">Cotizar esta dotación</a><a [href]="whatsapp()" target="_blank" rel="noopener" class="btn btn-wa" style="gap: 10px; height: 48px; padding: 0 22px"><app-wa-icon />Enviar por WhatsApp</a></div>
 </form>
 </div>
 </section>

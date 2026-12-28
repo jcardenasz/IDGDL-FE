@@ -12,8 +12,8 @@
       <svg class="i-oscuro" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
     </button>
     <button type="button" class="solo-movil btn-band" (click)="mobile.set(!mobile())" [attr.aria-expanded]="mobile()" aria-controls="menu-movil" style="height: 44px; padding: 0 14px; gap: 8px; align-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; background: transparent; color: #FFFFFF; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</button>
-    <a href="#contacto" class="solo-desk btn-band" style="display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 6px; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500">WhatsApp</a>
-    <a href="#contacto" class="solo-desk cta" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 6px; background: #F2B705; color: #0E2340; text-decoration: none; font-size: 15px; font-weight: 700">Cotizar</a>
+    <a [href]="waHola" target="_blank" rel="noopener" class="solo-desk btn btn-head-wa" style="height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500">WhatsApp</a>
+    <a href="#contacto" class="solo-desk btn btn-amber" style="height: 44px; padding: 0 18px; font-size: 15px">Cotizar</a>
   </div>
 </div>
 
@@ -53,6 +53,6 @@
     <a href="#servicios" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Servicios</a>
     <a href="#dotacion" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Dotación para empresas</a>
     <a href="#sedes" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Sedes</a>
-    <a href="#contacto" (click)="mobile.set(false)" style="margin-top: 16px; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 6px; background: #1B4F8F; color: #FFFFFF; text-decoration: none; font-weight: 600">Cotizar</a>
+    <a href="#contacto" (click)="mobile.set(false)" class="btn btn-blue" style="margin-top: 16px; display: flex; height: 48px">Cotizar</a>
   </nav>
 }
