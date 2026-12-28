@@ -72,3 +72,8 @@ input, select, textarea { background: var(--bg); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .btn, .tab, .wa-float { transition: none; }
 }
+
+/* Señales de la portada: el círculo crece al pasar el cursor o con el foco. */
+.senal-circulo { transition: transform .2s ease, box-shadow .2s ease; }
+.senal:hover .senal-circulo, .senal:focus-visible .senal-circulo { transform: scale(1.12); box-shadow: 0 0 0 3px #FFFFFF inset, 0 8px 18px rgba(0, 0, 0, .28) !important; }
+@media (prefers-reduced-motion: reduce) { .senal-circulo { transition: none; } }

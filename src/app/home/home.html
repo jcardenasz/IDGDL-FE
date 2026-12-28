@@ -22,7 +22,7 @@
 <nav aria-label="Productos de protección personal" class="senales" style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 44px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px">
 @for (z of zones; track z.key) {
-<a href="#catalogo" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 4px; border-radius: 10px; text-decoration: none; color: #FFFFFF; text-align: center"><span style="width: 76px; height: 76px; border-radius: 50%; background: #1B4F8F; box-shadow: 0 0 0 3px #FFFFFF inset; display: flex; align-items: center; justify-content: center"><app-zone-icon [name]="z.key" [size]="40" [stroke]="1.6" /></span><span style="font-weight: 600; line-height: 1.25">{{ z.label }}</span></a>
+<a href="#catalogo" class="senal" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 4px; border-radius: 10px; text-decoration: none; color: #FFFFFF; text-align: center"><span class="senal-circulo" style="width: 76px; height: 76px; border-radius: 50%; background: #1B4F8F; box-shadow: 0 0 0 3px #FFFFFF inset; display: flex; align-items: center; justify-content: center"><app-zone-icon [name]="z.key" [size]="40" [stroke]="1.6" /></span><span style="font-weight: 600; line-height: 1.25">{{ z.label }}</span></a>
 }
 </div>
 </nav>
