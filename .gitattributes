@@ -1,0 +1,2 @@
+# Los scripts de shell fallan en Linux si git los convierte a CRLF en Windows.
+*.sh text eol=lf

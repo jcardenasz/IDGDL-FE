@@ -1,0 +1,33 @@
+# Plan de trabajo
+
+Estado: vigente · Revisado: 2026-12-28
+
+Cada tarea dice qué, por qué y «termina cuando» (criterios de aceptación que se pueden comprobar), en
+unas 15 líneas. Lo que pasó va al historial, no aquí. Al terminar, la tarea queda en una línea:
+`- [x] T1. Título (2026-12-28)`.
+
+## Decisiones pendientes
+
+Lo que espera una decisión de una persona, una línea cada una.
+
+- Fotos reales y datos marcados [por confirmar] en el diseño.
+- Clave de Web3Forms para el formulario por correo.
+
+## Tareas
+
+### [ ] T1. Versión de prueba en idl-dotaciones.com
+
+- Qué: la portada del diseño aprobado (canvas «IDL sitio web»), en Angular con prerender, publicada en
+  Cloudflare Pages en idl-dotaciones.com y oculta de buscadores.
+- Por qué: revisar el diseño real, en celular y escritorio, antes de tener fotos y datos finales.
+- Termina cuando:
+  - `npm ci` y `npm run build` terminan sin errores en una copia limpia, sin archivos de entorno ignorados.
+  - `npm audit --omit=dev` no tiene vulnerabilidades altas ni críticas.
+  - La portada tiene franja superior, menú en franja azul con pestaña ámbar al pasar el cursor, menú de productos con
+    las 8 categorías, inicio con las 8 señales, catálogo con pestañas, servicios, dotación con tabla de tallas, marcas,
+    sedes, cotizar y pie, con Hubot Sans y Mona Sans.
+  - La tabla de tallas arma el mensaje de WhatsApp (wa.me/573208395157) con las tallas que tienen cantidad y el bordado.
+  - Botón de modo claro y oscuro; sin elección, sigue al sistema.
+  - A 390 px de ancho no hay desplazamiento horizontal y el menú se recoge en «Menú».
+  - `lang="es"`, título, descripción y `<meta name="robots" content="noindex">`.
+  - https://idl-dotaciones.com abre la versión nueva.
