@@ -11,7 +11,9 @@ Portada nueva construida en `rediseno` (prerender estático en `dist/IDGDL-FE/br
 
 ## Qué está desplegado
 
-Nada todavía. idl-dotaciones.com muestra la página de parqueo de Spaceship.
+Rama `rediseno` (prueba, `noindex`) en Cloudflare Pages, proyecto `idl-dotaciones`: https://idl-dotaciones.pages.dev, subida directa
+con `npx wrangler pages deploy <carpeta> --project-name idl-dotaciones --branch main`. Falta conectar idl-dotaciones.com en Custom domains.
+Para retirarla: quitar el dominio o borrar el proyecto en Cloudflare.
 
 ## Lo primero
 
