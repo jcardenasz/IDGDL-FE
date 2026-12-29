@@ -2,12 +2,12 @@
 :root {
   --bg: #FFFFFF; --soft: #F1F4F8; --slot: #E3EAF4; --slot2: #E1E8F1; --slot3: #E9EEF5;
   --line: #DCE3EC; --line-strong: #C2CCD8; --ink: #0E2340; --muted: #5B6573; --link: #1B4F8F;
-  --header: #0E2340; --error: #B42318;
+  --header: #FFFFFF; --error: #B42318; color-scheme: light;
 }
 :root[data-tema="oscuro"] {
   --bg: #0B1628; --soft: #0F1E35; --slot: #1A2B45; --slot2: #1C2E49; --slot3: #172840;
   --line: #22354F; --line-strong: #34496A; --ink: #E3ECF7; --muted: #A3B1C6; --link: #8DB8E8;
-  --error: #FDA29B; color-scheme: dark;
+  --header: #0E2340; --error: #FDA29B; color-scheme: dark;
 }
 
 body {
@@ -55,7 +55,7 @@ input, select, textarea { background: var(--bg); color: var(--ink); }
 .btn-line:hover { background: color-mix(in srgb, var(--link) 12%, transparent); border-color: var(--ink); }
 .btn-wa, a.btn-wa:hover, .btn-head-wa:hover { background: #1F7A45; color: #FFFFFF; }
 .btn-wa:hover { background: #23904F; }
-.btn-head-wa, a.btn-head-wa { border-color: rgba(255,255,255,.22); background: transparent; color: #FFFFFF; }
+.btn-head-wa, a.btn-head-wa { border-color: var(--line-strong); background: transparent; color: var(--ink); }
 .btn-head-wa:hover, .btn-head-wa:focus-visible { background: #1F7A45; border-color: #1F7A45; color: #FFFFFF; }
 .tab { height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; }
 .tab:hover { background: color-mix(in srgb, var(--link) 12%, transparent); }
@@ -64,8 +64,11 @@ input, select, textarea { background: var(--bg); color: var(--ink); }
 .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 6; width: 56px; height: 56px; border-radius: 28px; background: #1F7A45; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(14,35,64,.3); }
 .wa-float:hover { background: #23904F; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(14,35,64,.4); }
 
-/* El ícono de tema sigue a data-tema de <html>, que existe antes de que cargue Angular. */
-.i-oscuro { display: none; }
+/* El ícono de tema y el logo de la barra siguen a data-tema de <html>, que existe antes de que cargue Angular.
+   Van aquí porque el CSS encapsulado del componente no coincide con :root. */
+.i-oscuro, .logo-neg { display: none; }
+:root[data-tema="oscuro"] .logo-color { display: none; }
+:root[data-tema="oscuro"] .logo-neg { display: block; }
 :root[data-tema="oscuro"] .i-claro { display: none; }
 :root[data-tema="oscuro"] .i-oscuro { display: inline; }
 

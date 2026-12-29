@@ -1,9 +1,8 @@
 import { Component, DOCUMENT, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { Zone, ZoneIcon } from '../ui/zone-icon';
 import { ZONES } from '../ui/zones';
+import { Tema, toggleTheme } from '../tema';
 import { waLink } from '../whatsapp';
-
-type Tema = 'claro' | 'oscuro';
 
 @Component({
   selector: 'app-header',
@@ -22,13 +21,33 @@ export class Header {
   readonly zone = signal<Zone>('cabeza');
   // El script de index.html ya fijó data-tema; en el prerender no existe y queda «claro».
   readonly tema = signal<Tema>(this.doc.documentElement.getAttribute('data-tema') === 'oscuro' ? 'oscuro' : 'claro');
+  // En el prerender no hay matchMedia.
+  private readonly system = this.doc.defaultView?.matchMedia?.('(prefers-color-scheme: dark)');
+
+  constructor() {
+    // Sin elección guardada, el sitio sigue al sistema también en vivo.
+    this.system?.addEventListener('change', (e) => {
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem('tema');
+      } catch {
+        // Sin almacenamiento no hay elección guardada.
+      }
+      if (stored !== 'claro' && stored !== 'oscuro') this.setTema(e.matches ? 'oscuro' : 'claro');
+    });
+  }
+
+  private setTema(tema: Tema) {
+    this.tema.set(tema);
+    this.doc.documentElement.setAttribute('data-tema', tema);
+  }
 
   toggleTema() {
-    const next: Tema = this.tema() === 'claro' ? 'oscuro' : 'claro';
-    this.tema.set(next);
-    this.doc.documentElement.setAttribute('data-tema', next);
+    const { theme, stored } = toggleTheme(this.tema(), !!this.system?.matches);
+    this.setTema(theme);
     try {
-      localStorage.setItem('tema', next);
+      if (stored) localStorage.setItem('tema', stored);
+      else localStorage.removeItem('tema');
     } catch {
       // Sin almacenamiento el tema vale solo para esta visita.
     }
