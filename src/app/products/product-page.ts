@@ -2,12 +2,13 @@ import { Component, computed, effect, inject, input, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart/cart';
 import { usePageMeta } from '../seo';
+import { Icon } from '../ui/icon';
 import { BRANDS_BY_TYPE, categoryOf, PRODUCTS, productBySlug } from './catalog';
 import { ProductCard } from './product-card';
 
 @Component({
   selector: 'app-product-page',
-  imports: [RouterLink, ProductCard],
+  imports: [RouterLink, ProductCard, Icon],
   templateUrl: './product-page.html',
 })
 export class ProductPage {

@@ -1,22 +1,13 @@
 <section id="dotacion" style="background: var(--bg)">
 <div class="sec" style="display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 class="h2">Dotación para empresas</h2>
-<p style="margin: 0; color: var(--muted); font-size: 17px">Cotice la dotación de todo su equipo en una sola solicitud.</p>
+<h2 class="h2">Dotación en grandes cantidades</h2>
+<p style="margin: 0; color: var(--muted); font-size: 17px">Camisas, pantalones y botas para todo su equipo, por tallas y en una sola solicitud.</p>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
 <li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1B4F8F; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><span>Elija los modelos de camisa, pantalón y botas.</span></li>
 <li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1B4F8F; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><span>Indique cuántas necesita de cada talla.</span></li>
 <li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1B4F8F; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><span>Marque las camisas que quiere con el logo de su empresa bordado.</span></li>
 </ol>
-<div style="margin-top: 8px; border-radius: 10px; background: var(--panel); color: var(--panel-ink); padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Fechas de entrega de dotación de ley</h3>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-<span style="padding: 10px 6px; border-radius: 6px; background: #F2B705; color: #0E2340; font-weight: 700; text-align: center; line-height: 1.2">30 de abril</span>
-<span style="padding: 10px 6px; border-radius: 6px; background: #F2B705; color: #0E2340; font-weight: 700; text-align: center; line-height: 1.2">31 de agosto</span>
-<span style="padding: 10px 6px; border-radius: 6px; background: #F2B705; color: #0E2340; font-weight: 700; text-align: center; line-height: 1.2">20 de diciembre</span>
-</div>
-<p style="margin: 0; font-size: 14px; color: var(--panel-sub)">Para trabajadores que ganan hasta dos salarios mínimos (Código Sustantivo del Trabajo, artículo 230). Cotice con tiempo.</p>
-</div>
 </div>
 
 <form (submit)="$event.preventDefault()" class="dot-form">
@@ -35,9 +26,9 @@
 </select>
 </label>
 @if (g.embroidery) {
-<label class="bordar"><input type="checkbox" [checked]="r.embroidery" (change)="setEmbroidery(g, i, $any($event.target).checked)">Bordar el logo</label>
+<label class="bordar"><input type="checkbox" [checked]="r.embroidery" (change)="setEmbroidery(g, i, $any($event.target).checked)">Con bordado</label>
 }
-<button type="button" class="btn btn-line quitar" (click)="remove(g, i)" [attr.aria-label]="'Quitar esta fila de ' + g.label.toLowerCase()">Quitar</button>
+<button type="button" class="btn-borrar" (click)="remove(g, i)" [attr.aria-label]="'Quitar esta fila de ' + g.label.toLowerCase()" title="Quitar"><app-icon name="trash" /></button>
 </div>
 <div class="tallas">
 @for (s of sizes(r.slug); track s) {
@@ -49,7 +40,7 @@
 }
 </div>
 }
-<button type="button" class="btn btn-line agregar" (click)="add(g)">{{ g.add }}</button>
+<button type="button" class="btn btn-line agregar" (click)="add(g)"><app-icon name="plus" />{{ g.add }}</button>
 </fieldset>
 }
 </form>

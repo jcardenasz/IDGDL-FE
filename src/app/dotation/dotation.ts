@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { Product, PRODUCTS, productBySlug } from '../products/catalog';
+import { Icon } from '../ui/icon';
 import { GarmentRow } from '../whatsapp';
 
 interface Group {
@@ -18,7 +19,7 @@ const GROUPS: Group[] = [
 
 const newRow = (g: Group): GarmentRow => ({ slug: g.products[0].slug, qty: {}, ...(g.embroidery && { embroidery: true }) });
 
-@Component({ selector: 'app-dotation', templateUrl: './dotation.html', styleUrl: './dotation.css' })
+@Component({ selector: 'app-dotation', imports: [Icon], templateUrl: './dotation.html', styleUrl: './dotation.css' })
 export class Dotation {
   readonly groups = GROUPS;
   readonly byGroup = signal<Record<Group['key'], GarmentRow[]>>({

@@ -47,7 +47,8 @@
       </div>
 
       @if (!view().items.length) {
-        <p class="vacio">No encontramos productos para «{{ q() }}»{{ current() ? ' en ' + current()!.label.toLowerCase() : '' }}. Pruebe con otra palabra o <a routerLink="/productos" [queryParams]="{ q: null, tipo: null, pagina: null }" queryParamsHandling="merge">vea todos los productos</a>.</p>
+        <p class="vacio">No encontramos productos para «{{ q() }}»{{ current() ? ' en ' + current()!.label.toLowerCase() : '' }}. Pruebe con otra palabra.</p>
+        <a routerLink="/productos" [queryParams]="{ q: null, tipo: null, pagina: null }" queryParamsHandling="merge" class="btn btn-blue" style="align-self: flex-start; height: 44px; padding: 0 18px">Ver todos los productos</a>
       }
       <ul class="grilla">
         @for (p of view().items; track p.slug) {

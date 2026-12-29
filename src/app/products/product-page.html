@@ -35,19 +35,23 @@
             <input type="number" min="1" inputmode="numeric" [value]="qty()" (input)="qty.set(+$any($event.target).value)" style="width: 100px; height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px" />
           </label>
           <button type="submit" class="btn btn-amber" style="height: 44px; padding: 0 20px">Agregar a la cotización</button>
-          <p role="status" style="flex: 1 1 100%; margin: 0; min-height: 1.5em">
+          <div role="status" style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 1.5em">
             @if (error()) {
               <span style="color: var(--error)">{{ error() }}</span>
             } @else if (added()) {
-              Agregado. <a routerLink="/cotizar">Ver su cotización ({{ cart.count() }})</a>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600"><app-icon name="check" />Agregado</span>
+              <a routerLink="/cotizar" class="btn btn-blue" style="height: 40px; padding: 0 16px; gap: 8px"><app-icon name="list" />Ver cotización ({{ cart.count() }})</a>
             }
-          </p>
+          </div>
         </form>
         @if (p.type === 'pies') {
           <p style="margin: 0; font-size: 14px; color: var(--muted)">Indíquenos la talla al enviar la cotización.</p>
         }
         @if (p.type === 'ropa' || p.type === 'pies') {
-          <p style="margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--soft)">¿Dotación para todo su equipo? <a routerLink="/cotizar" fragment="dotacion">Cotícela por tallas</a>: camisas, pantalones y botas en una sola solicitud.</p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px; border-radius: 10px; background: var(--soft)">
+            <p style="margin: 0; flex: 1 1 240px">¿Dotación para todo su equipo? Camisas, pantalones y botas por tallas, en una sola solicitud.</p>
+            <a routerLink="/cotizar" fragment="dotacion" class="btn btn-line" style="height: 44px">Cotizar por tallas</a>
+          </div>
         }
       </div>
     </div>
@@ -66,6 +70,6 @@
 } @else {
   <div class="sec" style="display: flex; flex-direction: column; gap: 16px">
     <h1 class="h2">No encontramos ese producto</h1>
-    <a routerLink="/productos">Ver todos los productos</a>
+    <a routerLink="/productos" class="btn btn-blue" style="align-self: flex-start; height: 48px; padding: 0 22px">Ver todos los productos</a>
   </div>
 }
