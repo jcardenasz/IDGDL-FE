@@ -12,7 +12,7 @@
           <li style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 0; border-top: 1px solid var(--line)">
             <img [src]="'/img/productos/' + l.slug + '.webp'" alt="" width="64" height="54" style="width: 64px; height: 54px; object-fit: contain; background: #F5F8FC; border-radius: 6px" />
             <span style="flex: 1 1 220px; display: flex; flex-direction: column">
-              <a [routerLink]="['/productos', l.slug]" style="color: var(--ink); font-weight: 600">{{ l.product.name }}</a>
+              <a [routerLink]="['/productos', l.slug]" class="enlace" style="font-weight: 600">{{ l.product.name }}</a>
               @if (l.option) {
                 <span style="font-size: 14px; color: var(--muted)">{{ l.product.option?.label }}: {{ l.option }}</span>
               }

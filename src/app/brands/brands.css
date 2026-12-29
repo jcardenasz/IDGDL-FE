@@ -1,7 +1,7 @@
 :host { display: block; }
 .marquee {
   overflow: hidden;
-  padding: 12px 0 32px;
+  padding: 28px 0;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .track { display: flex; width: max-content; animation: marquee 70s linear infinite; }

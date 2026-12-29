@@ -128,3 +128,25 @@ export function filterByType(slug: string | null): Product[] {
   const type = CATEGORIES.find((c) => c.slug === slug)?.key;
   return type ? PRODUCTS.filter((p) => p.type === type) : PRODUCTS;
 }
+
+export const SORTS = [
+  { key: '', label: 'Recomendados' },
+  { key: 'az', label: 'Nombre, A a Z' },
+  { key: 'za', label: 'Nombre, Z a A' },
+];
+
+/** Orden por nombre si la dirección lo pide; si no, el del catálogo. */
+export function sortProducts(list: Product[], orden: string | null): Product[] {
+  if (orden !== 'az' && orden !== 'za') return list;
+  const sorted = [...list].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  return orden === 'az' ? sorted : sorted.reverse();
+}
+
+export const PAGE_SIZE = 12;
+
+/** Una página de la lista; un número inválido o fuera de rango cae en la primera o la última. */
+export function paginate(list: Product[], pagina: string | null) {
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, Math.trunc(Number(pagina)) || 1));
+  return { items: list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, pages };
+}

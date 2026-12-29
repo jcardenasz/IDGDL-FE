@@ -1,7 +1,7 @@
 <div style="background: var(--top); color: var(--top-ink); font-size: 14px">
 <div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px">
 <span>Lunes a viernes de 9:00 a 6:00 y sábados de 9:00 a 1:00</span>
-<a href="https://wa.me/573208395157" target="_blank" rel="noopener" style="color: var(--top-strong); text-decoration: none; font-weight: 600">WhatsApp 320 839 5157</a>
+<a href="https://wa.me/573208395157" target="_blank" rel="noopener" class="enlace" style="color: var(--top-strong); font-weight: 600">WhatsApp 320 839 5157</a>
 </div>
 </div>
 
@@ -11,17 +11,41 @@
 <router-outlet />
 </main>
 
-<footer style="background: var(--pie); color: var(--pie-ink)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 360px">
-<img class="logo-color" src="img/idl-horizontal-color.svg" width="174" height="38" alt="Induguantes del Llano" style="width: 174px; height: 38px"><img class="logo-neg" src="img/idl-horizontal-negativo.svg" width="174" height="38" alt="Induguantes del Llano" style="width: 174px; height: 38px">
-<p style="margin: 0; color: var(--pie-strong); font-weight: 600">Su seguridad es nuestro compromiso.</p>
+<footer class="pie">
+<div class="pie-in">
+<div class="pie-cta">
+<div><p class="pie-cta-t">¿Necesita dotar a su equipo?</p><p>Escríbanos por WhatsApp o arme su lista de productos para cotizar.</p></div>
+<div class="pie-cta-b"><a [href]="waHola" target="_blank" rel="noopener" class="btn btn-amber" style="height: 48px; padding: 0 20px; gap: 10px"><app-wa-icon [size]="20" />Escribir por WhatsApp</a><a routerLink="/cotizar" class="btn btn-claro" style="height: 48px; padding: 0 20px">Solicitar cotización</a></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--pie-strong); font-weight: 600">Sedes</span><span>Carrera 19 #22-80</span><span>Carrera 20 #21-54</span><span>Yopal, Casanare</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--pie-strong); font-weight: 600">Contacto</span><span>320 839 5157</span><span>312 658 6679</span><span>311 763 5216</span></div>
-<nav aria-label="Pie de página" style="display: flex; flex-direction: column; gap: 2px"><a routerLink="/productos" style="color: var(--pie-ink); padding: 4px 0">Productos</a><a routerLink="/" fragment="servicios" style="color: var(--pie-ink); padding: 4px 0">Servicios</a><a routerLink="/nosotros" style="color: var(--pie-ink); padding: 4px 0">Nosotros</a><a routerLink="/contacto" style="color: var(--pie-ink); padding: 4px 0">Contacto</a><a routerLink="/cotizar" style="color: var(--pie-ink); padding: 4px 0">Cotizar</a></nav>
+<div class="pie-cols">
+<div class="pie-col pie-marca">
+<img class="logo-color" src="img/idl-horizontal-color.svg" width="240" height="53" alt="Induguantes del Llano"><img class="logo-neg" src="img/idl-horizontal-negativo.svg" width="240" height="53" alt="Induguantes del Llano">
+<p>Dotación, protección personal, extintores y bordado para las empresas de Yopal y Casanare.</p>
+<p><a href="https://wa.me/573208395157" target="_blank" rel="noopener" class="pie-enlace">320 839 5157</a> · <a href="tel:+573126586679" class="pie-enlace">312 658 6679</a> · <a href="tel:+573117635216" class="pie-enlace">311 763 5216</a></p>
 </div>
-<div style="border-top: 1px solid var(--pie-line)"><div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; font-size: 14px">© 2026 Induguantes del Llano</div></div>
+<div class="pie-col">
+<h2>Sede 1</h2>
+<p>Carrera 19 #22-80<br>Yopal, Casanare</p>
+<p>Lunes a viernes, 9:00 a. m. a 6:00 p. m.<br>Sábados, 9:00 a. m. a 1:00 p. m.</p>
+<a href="https://www.google.com/maps/dir/?api=1&destination=Carrera%2019%20%2322-80%2C%20Yopal%2C%20Casanare" target="_blank" rel="noopener" class="pie-enlace">Cómo llegar</a>
+</div>
+<div class="pie-col">
+<h2>Sede 2</h2>
+<p>Carrera 20 #21-54<br>Yopal, Casanare</p>
+<p>Lunes a viernes, 9:00 a. m. a 6:00 p. m.<br>Sábados, 9:00 a. m. a 1:00 p. m.</p>
+<a href="https://www.google.com/maps/dir/?api=1&destination=Carrera%2020%20%2321-54%2C%20Yopal%2C%20Casanare" target="_blank" rel="noopener" class="pie-enlace">Cómo llegar</a>
+</div>
+<nav aria-label="Pie de página" class="pie-col">
+<h2>Navegación</h2>
+<a routerLink="/productos" class="pie-enlace">Productos</a>
+<a routerLink="/" fragment="servicios" class="pie-enlace">Servicios</a>
+<a routerLink="/nosotros" class="pie-enlace">Nosotros</a>
+<a routerLink="/contacto" class="pie-enlace">Contacto</a>
+<a routerLink="/cotizar" class="pie-enlace">Cotizar</a>
+</nav>
+</div>
+<div class="pie-fin"><span>© 2026 Induguantes del Llano</span><span>Su seguridad es nuestro compromiso</span></div>
+</div>
 </footer>
 
 <a [href]="waHola" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="wa-float"><app-wa-icon [size]="28" /></a>

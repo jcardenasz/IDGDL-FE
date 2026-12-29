@@ -1,5 +1,5 @@
 import { CATEGORIES } from '../ui/zones';
-import { filterByType, PRODUCTS, productBySlug } from './catalog';
+import { filterByType, paginate, PRODUCTS, productBySlug, sortProducts } from './catalog';
 
 describe('catalog', () => {
   it('has unique slugs and every product belongs to a menu category', () => {
@@ -19,5 +19,21 @@ describe('catalog', () => {
   it('finds a product by slug', () => {
     expect(productBySlug('casco-convencional')?.name).toBe('Casco de seguridad convencional');
     expect(productBySlug('nada')).toBeUndefined();
+  });
+
+  it('sorts by name both ways and keeps the catalog order by default', () => {
+    const names = (orden: string | null) => sortProducts(filterByType('cascos'), orden).map((p) => p.name);
+    expect(names(null)).toEqual(['Casco de seguridad convencional', 'Casco de seguridad tipo safari', 'Casco de altura tipo II']);
+    expect(names('az')).toEqual(['Casco de altura tipo II', 'Casco de seguridad convencional', 'Casco de seguridad tipo safari']);
+    expect(names('za')).toEqual(['Casco de seguridad tipo safari', 'Casco de seguridad convencional', 'Casco de altura tipo II']);
+  });
+
+  it('paginates 12 per page and keeps the page within range', () => {
+    const all = PRODUCTS.slice(0, 30);
+    expect(paginate(all, '1')).toEqual({ items: all.slice(0, 12), page: 1, pages: 3 });
+    expect(paginate(all, '3').items).toEqual(all.slice(24, 30));
+    expect(paginate(all, '9').page).toBe(3);
+    expect(paginate(all, 'x').page).toBe(1);
+    expect(paginate([], null)).toEqual({ items: [], page: 1, pages: 1 });
   });
 });

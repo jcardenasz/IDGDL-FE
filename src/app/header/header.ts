@@ -66,6 +66,7 @@ export class Header {
 
   @HostListener('document:click', ['$event.target'])
   closeOnOutsideClick(target: EventTarget | null) {
-    if (!this.host.nativeElement.contains(target as Node)) this.menu.set(false);
+    // Cualquier clic fuera del panel y de su botón lo cierra, también en el resto de la barra.
+    if (!(target as Element | null)?.closest?.('#menu-productos, [aria-controls="menu-productos"]')) this.menu.set(false);
   }
 }

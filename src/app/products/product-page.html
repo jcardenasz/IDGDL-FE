@@ -1,9 +1,9 @@
 @if (product(); as p) {
   <div class="sec" style="padding-top: 32px; display: flex; flex-direction: column; gap: 32px">
     <nav aria-label="Ruta" style="font-size: 14px; color: var(--muted)">
-      <a routerLink="/" style="color: var(--muted)">Inicio</a> /
-      <a routerLink="/productos" style="color: var(--muted)">Productos</a> /
-      <a routerLink="/productos" [queryParams]="{ tipo: category()!.slug }" style="color: var(--muted)">{{ category()!.label }}</a> /
+      <a routerLink="/" class="enlace">Inicio</a> /
+      <a routerLink="/productos" class="enlace">Productos</a> /
+      <a routerLink="/productos" [queryParams]="{ tipo: category()!.slug }" class="enlace">{{ category()!.label }}</a> /
       <span aria-current="page">{{ p.name }}</span>
     </nav>
 

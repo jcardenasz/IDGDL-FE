@@ -5,10 +5,8 @@ import { WaIcon } from '../ui/wa-icon';
 const FIELDS: [name: string, label: string][] = [
   ['nombre', 'Nombre'],
   ['empresa', 'Empresa'],
-  ['nit', 'NIT'],
   ['celular', 'Celular'],
   ['correo', 'Correo'],
-  ['trabajadores', 'Número de trabajadores'],
   ['necesidad', 'Necesito'],
 ];
 const REQUIRED = ['nombre', 'celular', 'necesidad'];
