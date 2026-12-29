@@ -46,6 +46,9 @@
         @if (p.type === 'pies') {
           <p style="margin: 0; font-size: 14px; color: var(--muted)">Indíquenos la talla al enviar la cotización.</p>
         }
+        @if (p.type === 'ropa' || p.type === 'pies') {
+          <p style="margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--soft)">¿Dotación para todo su equipo? <a routerLink="/cotizar" fragment="dotacion">Cotícela por tallas</a>: camisas, pantalones y botas en una sola solicitud.</p>
+        }
       </div>
     </div>
 

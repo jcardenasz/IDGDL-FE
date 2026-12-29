@@ -54,19 +54,20 @@ input, select, textarea { background: var(--card); color: var(--ink); }
   .cab img { width: 145px !important; height: 32px !important; }
 }
 
-/* Botones: el color vive en clases para que :hover pueda cambiarlo (el estilo en línea lo impediría). */
+/* Botones: el color vive en clases para que :hover pueda cambiarlo (el estilo en línea lo impediría).
+   Sin reglas a.btn-x:hover: le ganaban al :hover de la clase y el botón no cambiaba. */
 .btn, .wa-float { transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
 .btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid transparent; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; }
-.btn-blue, a.btn-blue:hover { background: #1B4F8F; color: #FFFFFF; }
-.btn-blue:hover { background: #163F73; }
-.btn-amber, a.btn-amber:hover { background: #F2B705; color: #0E2340; font-weight: 700; }
-.btn-amber:hover { background: #FFD23F; transform: translateY(-1px); }
-.btn-ghost, a.btn-ghost:hover { border-color: color-mix(in srgb, var(--hero-ink) 70%, transparent); color: var(--hero-ink); }
-.btn-ghost:hover { background: color-mix(in srgb, var(--hero-ink) 12%, transparent); border-color: var(--hero-ink); }
-.btn-line, a.btn-line:hover { height: 40px; padding: 0 16px; border-color: var(--link); background: transparent; color: var(--link); }
-.btn-line:hover { background: color-mix(in srgb, var(--link) 12%, transparent); border-color: var(--ink); }
-.btn-wa, a.btn-wa:hover, .btn-head-wa:hover { background: #1F7A45; color: #FFFFFF; }
-.btn-wa:hover { background: #23904F; }
+.btn-blue { background: #1B4F8F; color: #FFFFFF; }
+.btn-blue:hover { background: #163F73; color: #FFFFFF; }
+.btn-amber { background: #F2B705; color: #0E2340; font-weight: 700; }
+.btn-amber:hover { background: #FFD23F; color: #0E2340; transform: translateY(-1px); }
+.btn-ghost { border-color: color-mix(in srgb, var(--hero-ink) 70%, transparent); color: var(--hero-ink); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--hero-ink) 12%, transparent); border-color: var(--hero-ink); color: var(--hero-ink); }
+.btn-line { height: 40px; padding: 0 16px; border-color: var(--link); background: transparent; color: var(--link); }
+.btn-line:hover { background: color-mix(in srgb, var(--link) 12%, transparent); border-color: var(--ink); color: var(--ink); }
+.btn-wa { background: #1F7A45; color: #FFFFFF; }
+.btn-wa:hover { background: #23904F; color: #FFFFFF; }
 .btn-head-wa, a.btn-head-wa { border-color: var(--line-strong); background: transparent; color: var(--ink); }
 .btn-head-wa:hover, .btn-head-wa:focus-visible { background: #1F7A45; border-color: #1F7A45; color: #FFFFFF; }
 .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 6; width: 56px; height: 56px; border-radius: 28px; background: #1F7A45; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(14,35,64,.3); }
@@ -97,8 +98,8 @@ input, select, textarea { background: var(--card); color: var(--ink); }
 /* Respuesta al presionar: todo botón se hunde un poco al hacer clic. */
 .btn:active:not(:disabled), .btn-band:active, .wa-float:active { transform: translateY(1px) scale(.97); }
 .wa-float { color: #FFFFFF; }
-.btn-claro, a.btn-claro:hover { border-color: rgba(255, 255, 255, .7); background: transparent; color: #FFFFFF; }
-.btn-claro:hover { background: rgba(255, 255, 255, .14); border-color: #FFFFFF; }
+.btn-claro { border-color: rgba(255, 255, 255, .7); background: transparent; color: #FFFFFF; }
+.btn-claro:hover { background: rgba(255, 255, 255, .14); border-color: #FFFFFF; color: #FFFFFF; }
 /* Enlaces de texto sueltos (ruta de migas, franja superior, menús): subrayado al pasar el cursor. */
 .enlace { color: inherit; text-decoration: none; text-underline-offset: 3px; }
 .enlace:hover { color: var(--ink); text-decoration: underline; }
@@ -139,3 +140,8 @@ input, select, textarea { background: var(--card); color: var(--ink); }
 /* Al presionar un enlace de texto o una tarjeta se atenúa un instante. */
 a:not(.btn):active { opacity: .7; }
 .senal:active .senal-circulo { transform: scale(1.04); }
+/* Campos: el borde se marca al pasar el cursor. Va con !important porque varios campos traen el borde en línea. */
+:is(select, input:not([type="checkbox"]), textarea):not(:disabled):hover { border-color: var(--link) !important; }
+select { cursor: pointer; }
+/* Al saltar a una sección, la barra fija no tapa su título. */
+[id] { scroll-margin-top: 88px; }

@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Brands } from '../brands/brands';
 import { usePageMeta } from '../seo';
 
 @Component({
   selector: 'app-about-page',
-  imports: [RouterLink, Brands],
+  imports: [Brands],
   templateUrl: './about-page.html',
   styleUrl: './about-page.css',
 })

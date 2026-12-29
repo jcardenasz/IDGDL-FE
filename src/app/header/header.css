@@ -19,3 +19,4 @@
 .ver-todos { align-self: flex-start; margin: 8px 12px 0; padding: 8px 12px; border-radius: 8px; color: var(--link); font-weight: 600; text-decoration: none; }
 .ver-todos:hover { background: var(--soft); color: var(--ink); }
 .nav-band .l:active { color: var(--link); }
+.nav-band .l.on:hover { color: var(--link); }
