@@ -60,6 +60,7 @@ Lo que espera una decisión de una persona, una línea cada una.
      navegador, en móvil y en escritorio.
 
 - [x] T5. Logo más grande en la barra (2026-12-29)
+- [x] T7. Tema claro completo y con tono de marca (2026-12-29)
 
 ### [ ] T6. Carrusel de marcas
 

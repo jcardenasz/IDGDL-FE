@@ -18,7 +18,7 @@
 </div>
 
 @if (menu()) {
-  <div id="menu-productos" style="position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(14,35,64,.14)">
+  <div id="menu-productos" style="position: absolute; left: 0; right: 0; top: 100%; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(14,35,64,.14)">
     <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 24px; display: flex; flex-wrap: wrap; gap: 24px">
       <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 14px; color: var(--muted); padding: 0 12px">Protección personal</span>
@@ -43,7 +43,7 @@
 }
 
 @if (mobile()) {
-  <nav id="menu-movil" aria-label="Menú" class="solo-movil panel-movil" style="flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 12px 24px 20px; background: var(--bg); max-height: 75vh; overflow-y: auto">
+  <nav id="menu-movil" aria-label="Menú" class="solo-movil panel-movil" style="flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 12px 24px 20px; background: var(--card); max-height: 75vh; overflow-y: auto">
     <span style="font-size: 14px; color: var(--muted)">Productos de protección personal</span>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line)">
       @for (z of zones; track z.key) {
