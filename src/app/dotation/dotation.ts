@@ -1,10 +1,10 @@
-import { Component, computed, signal } from '@angular/core';
-import { buildDotationMessage, GarmentRow, SIZES, Size, waLink } from '../whatsapp';
-import { WaIcon } from '../ui/wa-icon';
+import { Component, signal } from '@angular/core';
+import { SIZES, Size } from '../products/catalog';
+import { GarmentRow } from '../whatsapp';
 
 const blank = (): Record<Size, string> => ({ S: '', M: '', L: '', XL: '', XXL: '', XXXL: '' });
 
-@Component({ selector: 'app-dotation', imports: [WaIcon], templateUrl: './dotation.html' })
+@Component({ selector: 'app-dotation', templateUrl: './dotation.html' })
 export class Dotation {
   readonly sizes = SIZES;
   readonly rows = signal<GarmentRow[]>([
@@ -12,7 +12,6 @@ export class Dotation {
     { name: 'Camisa Oxford, dama', qty: blank() },
   ]);
   readonly embroidery = signal(true);
-  readonly whatsapp = computed(() => waLink(buildDotationMessage(this.rows(), this.embroidery())));
 
   setQty(row: number, size: Size, value: string) {
     this.rows.update((rs) => rs.map((r, i) => (i === row ? { ...r, qty: { ...r.qty, [size]: value } } : r)));

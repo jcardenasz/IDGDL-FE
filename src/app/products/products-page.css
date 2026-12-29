@@ -1,0 +1,14 @@
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong);
+  border-radius: 20px; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none;
+}
+.filtros a:hover { border-color: var(--link); background: var(--soft); }
+.filtros a[aria-current] { border-color: #1B4F8F; background: #1B4F8F; color: #FFFFFF; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 760px) {
+  /* En el teléfono los filtros van en una fila que se desliza, para que los productos se vean de una vez. */
+  .filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 -24px; padding: 0 24px 4px; scrollbar-width: none; }
+  .filtros a { flex: none; }
+  .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}

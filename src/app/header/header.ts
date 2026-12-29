@@ -1,4 +1,6 @@
 import { Component, DOCUMENT, ElementRef, HostListener, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Cart } from '../cart/cart';
 import { Zone, ZoneIcon } from '../ui/zone-icon';
 import { CATEGORIES } from '../ui/zones';
 import { Tema, toggleTheme } from '../tema';
@@ -6,7 +8,7 @@ import { waLink } from '../whatsapp';
 
 @Component({
   selector: 'app-header',
-  imports: [ZoneIcon],
+  imports: [RouterLink, RouterLinkActive, ZoneIcon],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
@@ -15,6 +17,7 @@ export class Header {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly zones = CATEGORIES;
+  readonly cart = inject(Cart);
   readonly waHola = waLink('Hola, Induguantes del Llano. Quiero cotizar.');
   readonly menu = signal(false);
   readonly mobile = signal(false);

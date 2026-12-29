@@ -1,0 +1,22 @@
+<div class="sec" style="padding-top: 48px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 class="h2">{{ current()?.label ?? 'Productos' }}</h1>
+    <p style="margin: 0; color: var(--muted); font-size: 17px">
+      {{ current() ? current()!.desc + '.' : 'Todo lo que distribuimos, en un solo lugar.' }} Agregue lo que necesite a su cotización.
+    </p>
+  </div>
+
+  <nav aria-label="Tipo de producto" class="filtros">
+    <a routerLink="/productos" [attr.aria-current]="current() ? null : 'page'">Todos</a>
+    @for (c of categories; track c.key) {
+      <a routerLink="/productos" [queryParams]="{ tipo: c.slug }" [attr.aria-current]="current()?.key === c.key ? 'page' : null">{{ c.label }}</a>
+    }
+  </nav>
+
+  <p role="status" style="margin: 0; color: var(--muted); font-size: 14px">{{ products().length }} productos</p>
+  <ul class="grilla">
+    @for (p of products(); track p.slug) {
+      <li><app-product-card [product]="p" /></li>
+    }
+  </ul>
+</div>

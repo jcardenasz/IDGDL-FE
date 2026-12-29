@@ -11,3 +11,5 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-band .l, .nav-band .l::before, .cab .btn-band { transition: none; }
 }
+.cuenta { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #0E2340; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

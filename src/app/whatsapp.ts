@@ -1,6 +1,7 @@
+import type { CartItem } from './cart/cart';
+import { productBySlug, SIZES, Size } from './products/catalog';
+
 export const WA = 'https://wa.me/573208395157';
-export const SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] as const;
-export type Size = (typeof SIZES)[number];
 
 export interface GarmentRow {
   name: string;
@@ -10,17 +11,24 @@ export interface GarmentRow {
 
 export const waLink = (text: string) => `${WA}?text=${encodeURIComponent(text)}`;
 
-/** Mensaje de la tabla de tallas: solo las tallas con cantidad, y el bordado si se marcó. */
-export function buildDotationMessage(rows: GarmentRow[], embroidery: boolean): string {
-  const lines = rows
-    .map((r) => {
-      const q = SIZES.filter((s) => +r.qty[s] > 0).map((s) => `${s} ${r.qty[s]}`);
-      return q.length ? `- ${r.name}: ${q.join(', ')}` : '';
-    })
-    .filter(Boolean);
+/**
+ * Mensaje de Cotizar: la lista de productos y, de la tabla por tallas, solo las tallas con cantidad;
+ * al final el bordado si se marcó.
+ */
+export function buildQuoteMessage(cart: CartItem[], rows: GarmentRow[], embroidery: boolean): string {
+  const products = cart.flatMap((i) => {
+    const p = productBySlug(i.slug);
+    if (!p) return [];
+    const option = i.option && p.option ? `, ${p.option.label.toLowerCase()} ${i.option}` : '';
+    return [`- ${p.name}${option}: ${i.qty}`];
+  });
+  const garments = rows.flatMap((r) => {
+    const q = SIZES.filter((s) => +r.qty[s] > 0).map((s) => `${s} ${r.qty[s]}`);
+    return q.length ? [`- ${r.name}: ${q.join(', ')}`] : [];
+  });
   return (
-    'Hola, Induguantes del Llano. Quiero cotizar esta dotación:\n' +
-    lines.join('\n') +
+    'Hola, Induguantes del Llano. Quiero cotizar:\n' +
+    [...products, ...garments].join('\n') +
     (embroidery ? '\nCon el logo de mi empresa bordado.' : '')
   );
 }

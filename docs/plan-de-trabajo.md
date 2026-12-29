@@ -13,7 +13,7 @@ Lo que espera una decisión de una persona, una línea cada una.
 - Fotos reales y datos marcados [por confirmar] en el diseño.
 - Configuración del build en Cloudflare (salida `dist/IDGDL-FE/browser`, `NODE_VERSION=24`).
 - Clave de Web3Forms para el formulario por correo.
-- Tallas de botas y guantes, que el brochure no trae (T3).
+- Tallas de botas, que el brochure no trae (los guantes no llevan talla).
 
 ## Tareas
 
@@ -21,28 +21,6 @@ Lo que espera una decisión de una persona, una línea cada una.
 
 - [x] T2. Ajustes de la prueba: hover, botones simples, ícono de tema y WhatsApp (2026-12-28)
 
-### [ ] T3. Sitio de varias páginas, catálogo con fichas y carrito de cotización
-
-- Qué: según la decisión 0005, estas rutas, todas prerenderizadas:
-  - `/`: la empresa, un abrebocas de las categorías, las sedes y las marcas.
-  - `/productos` y `/productos/<categoría>`: las categorías del brochure (cascos, caretas,
-    respiratoria, gafas, guantes, auditiva, corporal, botas, señalización, extintores, otros).
-  - `/productos/<categoría>/<producto>`: la ficha (foto, descripción, marcas, sus propias tallas o
-    medidas si las tiene, «Agregar a la cotización»).
-  - `/servicios` (recarga de extintores, bordado), `/nosotros`, `/contacto` y `/cotizar`.
-- Por qué: lo pidió el usuario; además cada página puede posicionarse sola en buscadores.
-- Termina cuando:
-  1. Cada categoría y producto del brochure tiene su página, generada desde un archivo de datos;
-     agregar un producto no exige tocar plantillas.
-  2. La barra cabe en una sola fila desde 1024 px (hoy se parte por debajo de 1230 px, por el
-     largo de sus enlaces). La barra y el abrebocas llevan a la categoría; cada página tiene título, descripción y ruta de
-     migas propias.
-  3. Cada producto ofrece solo sus tallas o medidas (camisas S a XXXL; pantalones de dama 8 a 22 y
-     de caballero 28 a 44; extintores de 5 a 100 lb); el que no tiene, solo cantidad. El carrito
-     guarda producto, talla y cantidad entre páginas y visitas, y en `/cotizar` se envía por WhatsApp.
-  4. Las fotos salen del brochure mientras llegan las reales, optimizadas (WebP, ancho justo).
-  5. Pruebas del carrito y del armado del mensaje; pasan la suite y el build (sin líneas `ERROR` de
-     prerender); se recorre el sitio en el navegador, en móvil y en escritorio.
 
 ### [ ] T4. La barra sigue el tema y el interruptor vuelve al sistema
 
@@ -62,3 +40,4 @@ Lo que espera una decisión de una persona, una línea cada una.
 - [x] T5. Logo más grande en la barra (2026-12-29)
 - [x] T7. Tema claro completo y con tono de marca (2026-12-29)
 - [x] T6. Carrusel de marcas con los 25 logos del brochure (2026-12-29)
+- [x] T3. Sitio de varias páginas: productos con filtro, 70 fichas y carrito de cotización (2026-12-29)

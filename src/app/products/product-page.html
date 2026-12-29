@@ -1,0 +1,68 @@
+@if (product(); as p) {
+  <div class="sec" style="padding-top: 32px; display: flex; flex-direction: column; gap: 32px">
+    <nav aria-label="Ruta" style="font-size: 14px; color: var(--muted)">
+      <a routerLink="/" style="color: var(--muted)">Inicio</a> /
+      <a routerLink="/productos" style="color: var(--muted)">Productos</a> /
+      <a routerLink="/productos" [queryParams]="{ tipo: category()!.slug }" style="color: var(--muted)">{{ category()!.label }}</a> /
+      <span aria-current="page">{{ p.name }}</span>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 56px">
+      <div class="foto-producto" style="flex: 1 1 340px; max-width: 560px; border-radius: 12px">
+        <img [src]="'/img/productos/' + p.slug + '.webp'" [alt]="p.name" width="560" height="467" />
+      </div>
+
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 18px">
+        <span style="color: var(--muted); font-weight: 600">{{ category()!.label }}</span>
+        <h1 class="h2">{{ p.name }}</h1>
+        <p style="margin: 0; font-size: 18px; color: var(--muted)">{{ p.desc }}</p>
+        @if (brands().length) {
+          <p style="margin: 0"><strong style="font-weight: 600">Marcas:</strong> {{ brands().join(', ') }}</p>
+        }
+
+        <form (submit)="$event.preventDefault(); add()" novalidate style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card)">
+          @if (p.option; as o) {
+            <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">{{ o.label }}
+              <select [value]="option()" (change)="option.set($any($event.target).value)" [attr.aria-invalid]="!!error() && !option()" style="height: 44px; min-width: 140px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px">
+                <option value="">Elija…</option>
+                @for (v of o.values; track v) {
+                  <option [value]="v">{{ v }}</option>
+                }
+              </select>
+            </label>
+          }
+          <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Cantidad
+            <input type="number" min="1" inputmode="numeric" [value]="qty()" (input)="qty.set(+$any($event.target).value)" style="width: 100px; height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px" />
+          </label>
+          <button type="submit" class="btn btn-amber" style="height: 44px; padding: 0 20px">Agregar a la cotización</button>
+          <p role="status" style="flex: 1 1 100%; margin: 0; min-height: 1.5em">
+            @if (error()) {
+              <span style="color: var(--error)">{{ error() }}</span>
+            } @else if (added()) {
+              Agregado. <a routerLink="/cotizar">Ver su cotización ({{ cart.count() }})</a>
+            }
+          </p>
+        </form>
+        @if (p.type === 'pies') {
+          <p style="margin: 0; font-size: 14px; color: var(--muted)">Indíquenos la talla al enviar la cotización.</p>
+        }
+      </div>
+    </div>
+
+    @if (related().length) {
+      <section aria-labelledby="relacionados" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 id="relacionados" style="margin: 0; font-size: 22px">Más de {{ category()!.label.toLowerCase() }}</h2>
+        <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none">
+          @for (r of related(); track r.slug) {
+            <li><app-product-card [product]="r" /></li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+} @else {
+  <div class="sec" style="display: flex; flex-direction: column; gap: 16px">
+    <h1 class="h2">No encontramos ese producto</h1>
+    <a routerLink="/productos">Ver todos los productos</a>
+  </div>
+}

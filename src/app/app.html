@@ -1,0 +1,27 @@
+<div style="background: var(--top); color: var(--top-ink); font-size: 14px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px">
+<span>Lunes a viernes de 9:00 a 6:00 y sábados de 9:00 a 1:00</span>
+<a href="https://wa.me/573208395157" target="_blank" rel="noopener" style="color: var(--top-strong); text-decoration: none; font-weight: 600">WhatsApp 320 839 5157</a>
+</div>
+</div>
+
+<app-header />
+
+<main>
+<router-outlet />
+</main>
+
+<footer style="background: var(--pie); color: var(--pie-ink)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 360px">
+<img class="logo-color" src="img/idl-horizontal-color.svg" width="174" height="38" alt="Induguantes del Llano" style="width: 174px; height: 38px"><img class="logo-neg" src="img/idl-horizontal-negativo.svg" width="174" height="38" alt="Induguantes del Llano" style="width: 174px; height: 38px">
+<p style="margin: 0; color: var(--pie-strong); font-weight: 600">Su seguridad es nuestro compromiso.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--pie-strong); font-weight: 600">Sedes</span><span>Carrera 19 #22-80</span><span>Carrera 20 #21-54</span><span>Yopal, Casanare</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="color: var(--pie-strong); font-weight: 600">Contacto</span><span>320 839 5157</span><span>312 658 6679</span><span>311 763 5216</span></div>
+<nav aria-label="Pie de página" style="display: flex; flex-direction: column; gap: 2px"><a routerLink="/productos" style="color: var(--pie-ink); padding: 4px 0">Productos</a><a routerLink="/" fragment="servicios" style="color: var(--pie-ink); padding: 4px 0">Servicios</a><a routerLink="/nosotros" style="color: var(--pie-ink); padding: 4px 0">Nosotros</a><a routerLink="/contacto" style="color: var(--pie-ink); padding: 4px 0">Contacto</a><a routerLink="/cotizar" style="color: var(--pie-ink); padding: 4px 0">Cotizar</a></nav>
+</div>
+<div style="border-top: 1px solid var(--pie-line)"><div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; font-size: 14px">© 2026 Induguantes del Llano</div></div>
+</footer>
+
+<a [href]="waHola" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="wa-float"><app-wa-icon [size]="28" /></a>

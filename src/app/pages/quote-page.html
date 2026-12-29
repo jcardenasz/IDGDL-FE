@@ -1,0 +1,40 @@
+<div class="sec" style="padding-bottom: 32px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 class="h2">Cotizar</h1>
+    <p style="margin: 0; color: var(--muted); font-size: 17px">Revise su lista, agregue la dotación por tallas si la necesita y envíenosla por WhatsApp.</p>
+  </div>
+
+  <section aria-labelledby="lista" style="border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+    <h2 id="lista" style="margin: 0; font-size: 22px">Su lista ({{ cart.count() }})</h2>
+    @if (lines().length) {
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+        @for (l of lines(); track l.slug + l.option; let i = $index) {
+          <li style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 0; border-top: 1px solid var(--line)">
+            <img [src]="'/img/productos/' + l.slug + '.webp'" alt="" width="64" height="54" style="width: 64px; height: 54px; object-fit: contain; background: #F5F8FC; border-radius: 6px" />
+            <span style="flex: 1 1 220px; display: flex; flex-direction: column">
+              <a [routerLink]="['/productos', l.slug]" style="color: var(--ink); font-weight: 600">{{ l.product.name }}</a>
+              @if (l.option) {
+                <span style="font-size: 14px; color: var(--muted)">{{ l.product.option?.label }}: {{ l.option }}</span>
+              }
+            </span>
+            <label style="display: flex; align-items: center; gap: 8px">Cantidad
+              <input type="number" min="1" inputmode="numeric" [value]="l.qty" (change)="cart.setQty(i, +$any($event.target).value)" style="width: 80px; height: 40px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 6px" />
+            </label>
+            <button type="button" (click)="cart.remove(i)" class="btn btn-line" [attr.aria-label]="'Quitar ' + l.product.name">Quitar</button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p style="margin: 0; color: var(--muted)">Todavía no ha agregado productos. <a routerLink="/productos">Ver productos</a></p>
+    }
+  </section>
+</div>
+
+<app-dotation />
+
+<div class="sec" style="padding-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+  <button type="button" (click)="send()" [disabled]="empty()" class="btn btn-wa" style="gap: 10px; height: 52px; padding: 0 24px; font-size: 17px"><app-wa-icon />Enviar cotización por WhatsApp</button>
+  @if (empty()) {
+    <span style="color: var(--muted)">Agregue al menos un producto o una cantidad en la tabla.</span>
+  }
+</div>

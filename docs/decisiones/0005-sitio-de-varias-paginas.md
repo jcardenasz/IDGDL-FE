@@ -1,24 +1,24 @@
-# 0005. Sitio de varias páginas con catálogo, fichas y carrito de cotización
+# 0005. Sitio de varias páginas: productos con filtro, fichas y carrito de cotización
 
 Estado: vigente · Fecha: 2026-12-29 · Quién: usuario
 
 ## Qué se decidió
 
-El inicio deja de contenerlo todo: presenta la empresa, un abrebocas de las categorías, las sedes y
-las marcas. Cada categoría (cascos, guantes, extintores…) tiene su página y cada producto su ficha,
-como en el brochure de 2026. Hay páginas propias de Servicios, Nosotros, Contacto y Cotizar. Desde
-cada ficha se agrega el producto a un carrito de cotización, que se envía desde Cotizar. El catálogo
-sale del brochure y vive como archivo de datos en el repositorio; todas las rutas se prerenderizan.
-Las marcas se muestran con su logo en un carrusel que se desplaza solo, sin texto.
+El inicio presenta la empresa, un abrebocas de los productos, los servicios (recarga de extintores
+y bordado), las marcas y las sedes. Todos los productos viven en una sola página, `/productos`, con
+filtro por tipo en la dirección (`?tipo=cascos`), y cada producto tiene su ficha. Hay páginas de
+Nosotros, Contacto y Cotizar. Desde cada ficha se agrega el producto, con su talla si la tiene, a un
+carrito de cotización; Cotizar junta el carrito y la tabla por tallas de dotación en un solo mensaje
+de WhatsApp. El catálogo sale del brochure de 2026 como archivo de datos; todo se prerenderiza.
 
 ## Por qué
 
-Lo pidió el usuario: una portada agradable y el detalle en páginas propias, que además se
-posicionan solas en buscadores (referentes del sector en `docs/` del proyecto).
+Lo pidió el usuario: ver todo el catálogo junto y filtrarlo, y el detalle en páginas propias.
 
 ## Alternativa descartada
 
-Una sola página larga. Un backend de catálogo (`IDGDL-BE`): hay que pagar y mantener un servidor.
+Una página por categoría (obliga a saltar para comparar), una sola página larga y un backend de
+catálogo (`IDGDL-BE`, hay que pagar y mantener un servidor).
 
 ## Cuándo revisarla
 
