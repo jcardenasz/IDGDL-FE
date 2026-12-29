@@ -1,6 +1,6 @@
 import { Component, DOCUMENT, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { Zone, ZoneIcon } from '../ui/zone-icon';
-import { ZONES } from '../ui/zones';
+import { CATEGORIES } from '../ui/zones';
 import { Tema, toggleTheme } from '../tema';
 import { waLink } from '../whatsapp';
 
@@ -14,7 +14,7 @@ export class Header {
   private readonly doc = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  readonly zones = ZONES;
+  readonly zones = CATEGORIES;
   readonly waHola = waLink('Hola, Induguantes del Llano. Quiero cotizar.');
   readonly menu = signal(false);
   readonly mobile = signal(false);

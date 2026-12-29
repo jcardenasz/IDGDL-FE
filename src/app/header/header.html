@@ -1,7 +1,7 @@
 <div class="cab" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
   <a href="#inicio" aria-label="Induguantes del Llano, inicio" style="display: flex"><img class="logo-color" src="img/idl-horizontal-color.svg" alt="Induguantes del Llano" width="213" height="47" style="width: 213px; height: 47px; object-fit: contain"><img class="logo-neg" src="img/idl-horizontal-negativo.svg" alt="Induguantes del Llano" width="213" height="47" style="width: 213px; height: 47px; object-fit: contain"></a>
   <nav aria-label="Principal" class="nav-desk nav-band" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 2px; font-size: 15px; font-weight: 500; flex: 1 1 auto">
-    <button type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-controls="menu-productos" class="l" [class.on]="menu()">Productos de protección personal<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" [style.transform]="menu() ? 'rotate(180deg)' : 'rotate(0deg)'"><path d="m6 9 6 6 6-6"></path></svg></button>
+    <button type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-controls="menu-productos" class="l" [class.on]="menu()">Productos<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" [style.transform]="menu() ? 'rotate(180deg)' : 'rotate(0deg)'"><path d="m6 9 6 6 6-6"></path></svg></button>
     <a href="#servicios" class="l">Servicios</a>
     <a href="#dotacion" class="l">Dotación para empresas</a>
     <a href="#sedes" class="l">Sedes</a>
@@ -21,7 +21,6 @@
   <div id="menu-productos" style="position: absolute; left: 0; right: 0; top: 100%; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(14,35,64,.14)">
     <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 24px; display: flex; flex-wrap: wrap; gap: 24px">
       <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 14px; color: var(--muted); padding: 0 12px">Protección personal</span>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px">
           @for (z of zones; track z.key) {
             <a href="#catalogo" (click)="menu.set(false)" (mouseenter)="zone.set(z.key)" (focus)="zone.set(z.key)" [style.background]="zone() === z.key ? 'var(--soft)' : 'transparent'" style="display: flex; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--ink); text-decoration: none">
@@ -30,13 +29,6 @@
             </a>
           }
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 12px 12px 0; margin-top: 6px; border-top: 1px solid var(--line); font-size: 15px">
-          <span style="color: var(--muted)">También:</span>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Camisas y pantalones</a>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Extintores</a>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Señalización</a>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Botiquines y control de derrames</a>
-        </div>
       </div>
     </div>
   </div>
@@ -44,7 +36,7 @@
 
 @if (mobile()) {
   <nav id="menu-movil" aria-label="Menú" class="solo-movil panel-movil" style="flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 12px 24px 20px; background: var(--card); max-height: 75vh; overflow-y: auto">
-    <span style="font-size: 14px; color: var(--muted)">Productos de protección personal</span>
+    <span style="font-size: 14px; color: var(--muted)">Productos</span>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line)">
       @for (z of zones; track z.key) {
         <a href="#catalogo" (click)="mobile.set(false)" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; font-weight: 600; line-height: 1.2"><span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1B4F8F; display: flex; align-items: center; justify-content: center"><app-zone-icon [name]="z.key" [size]="18" /></span>{{ z.label }}</a>
