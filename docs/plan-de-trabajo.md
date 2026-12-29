@@ -61,17 +61,4 @@ Lo que espera una decisión de una persona, una línea cada una.
 
 - [x] T5. Logo más grande en la barra (2026-12-29)
 - [x] T7. Tema claro completo y con tono de marca (2026-12-29)
-
-### [ ] T6. Carrusel de marcas
-
-- Qué: cambiar los nombres de «Marcas que distribuimos» por los logos de cada marca, sin el texto,
-  en una franja que se desplaza sola en bucle (como el carrusel del repositorio `Portfolio`, commit
-  `a6923cf`): solo CSS, logos siempre a color y desvanecido en los bordes.
-- Por qué: lo pidió el usuario; los logos se reconocen más rápido que los nombres.
-- Termina cuando:
-  1. Los logos salen del brochure de 2026 (sus imágenes originales, no capturas), se leen en los
-     dos temas y la franja incluye todas las marcas que aparecen en él.
-  2. Al pasar el cursor sobre un logo, la franja se detiene, ese logo crece un poco y muestra el
-     nombre de la marca. Con `prefers-reduced-motion` la franja queda quieta.
-  3. Los lectores de pantalla leen cada marca una sola vez (la copia que hace el bucle va oculta).
-  4. Se comprueba en el navegador, en móvil y en escritorio.
+- [x] T6. Carrusel de marcas con los 25 logos del brochure (2026-12-29)

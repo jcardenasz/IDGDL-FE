@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Brands } from '../brands/brands';
 import { Catalog } from '../catalog/catalog';
 import { Contact } from '../contact/contact';
 import { Dotation } from '../dotation/dotation';
@@ -10,7 +11,7 @@ import { waLink } from '../whatsapp';
 
 @Component({
   selector: 'app-home',
-  imports: [Header, Catalog, Dotation, Contact, WaIcon, ZoneIcon],
+  imports: [Header, Brands, Catalog, Dotation, Contact, WaIcon, ZoneIcon],
   templateUrl: './home.html',
 })
 export class Home {
