@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart/cart';
 import { Icon } from '../ui/icon';
@@ -18,8 +18,13 @@ import { categoryOf, Product } from './catalog';
           <!-- Con talla o medida hay que elegirla en la ficha antes de agregar. -->
           <a [routerLink]="['/productos', product().slug]" class="btn btn-line agregar">Elegir {{ o.label.toLowerCase() }}</a>
         } @else {
-          <button type="button" class="btn agregar" [class.btn-amber]="!added()" [class.btn-line]="added()" (click)="add()">
-            <app-icon [name]="added() ? 'check' : 'plus'" />{{ added() ? 'Agregado' : 'Agregar' }}
+          <button type="button" class="btn agregar" [class.btn-amber]="!added()" [class.en-lista]="added()" [attr.aria-pressed]="added()" (click)="toggle()"
+            [attr.aria-label]="added() ? 'Quitar ' + product().name + ' de la cotización' : 'Agregar ' + product().name + ' a la cotización'">
+            @if (added()) {
+              <span class="si"><app-icon name="check" />Agregado</span><span class="quitar"><app-icon name="trash" />Quitar</span>
+            } @else {
+              <app-icon name="plus" />Agregar
+            }
           </button>
         }
       </div>
@@ -39,6 +44,14 @@ import { categoryOf, Product } from './catalog';
     .enlace-card:hover strong { color: var(--link); }
     .acc { padding: 0 16px 16px; }
     .agregar { width: 100%; height: 40px; gap: 8px; }
+    .agregar span { display: inline-flex; align-items: center; gap: 8px; }
+    /* En la lista: verde con chulo; al pasar el cursor se vuelve rojo y ofrece quitarlo. */
+    .en-lista { border-color: #1F7A45; background: transparent; color: #1F7A45; }
+    :host-context([data-tema="oscuro"]) .en-lista { border-color: #6FCF97; color: #6FCF97; }
+    .en-lista .quitar { display: none; }
+    .en-lista:hover { border-color: var(--error); background: var(--error); color: var(--bg); }
+    .en-lista:hover .si { display: none; }
+    .en-lista:hover .quitar { display: inline-flex; }
     @media (prefers-reduced-motion: reduce) { .card, .enlace-card img { transition: none; } }
   `,
 })
@@ -46,14 +59,12 @@ export class ProductCard {
   private readonly cart = inject(Cart);
   readonly product = input.required<Product>();
   readonly category = computed(() => categoryOf(this.product()));
-  readonly added = signal(false);
-  private timer?: ReturnType<typeof setTimeout>;
+  // El botón refleja la lista real: si el producto ya está, un clic lo quita.
+  readonly added = computed(() => this.cart.items().some((i) => i.slug === this.product().slug));
 
-  add() {
-    this.cart.add({ slug: this.product().slug, qty: 1 });
-    // El botón confirma un momento y vuelve a quedar listo para sumar otra unidad.
-    this.added.set(true);
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.added.set(false), 1800);
+  toggle() {
+    const index = this.cart.items().findIndex((i) => i.slug === this.product().slug);
+    if (index >= 0) this.cart.remove(index);
+    else this.cart.add({ slug: this.product().slug, qty: 1 });
   }
 }
