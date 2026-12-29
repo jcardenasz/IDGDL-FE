@@ -23,6 +23,7 @@ Lo que espera una decisión de una persona, una línea cada una.
 
 
 
+
 ### [ ] T4. La barra sigue el tema y el interruptor vuelve al sistema
 
 - Qué: barra clara en el tema claro y azul en el oscuro, con el logo que corresponde; tema del sistema
@@ -43,3 +44,4 @@ Lo que espera una decisión de una persona, una línea cada una.
 - [x] T6. Carrusel de marcas con los 25 logos del brochure (2026-12-29)
 - [x] T3. Sitio de varias páginas: productos con filtro, 70 fichas y carrito de cotización (2026-12-29)
 - [x] T8. Dotación por prenda y talla en Cotizar (2026-12-29)
+- [x] T9. Franja superior con mensajes que rotan; se editan en `src/app/anuncios/mensajes.ts` (2026-12-29)
