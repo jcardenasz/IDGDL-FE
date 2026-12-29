@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { usePageMeta } from '../seo';
 import { ZoneIcon } from '../ui/zone-icon';
 import { CATEGORIES } from '../ui/zones';
-import { filterByType, PAGE_SIZE, paginate, PRODUCTS, SORTS, sortProducts } from './catalog';
+import { filterByType, PAGE_SIZE, paginate, PRODUCTS, searchProducts, SORTS, sortProducts } from './catalog';
 import { ProductCard } from './product-card';
 
 @Component({
@@ -24,8 +24,9 @@ export class ProductsPage {
   readonly categories = CATEGORIES.map((c) => ({ ...c, count: PRODUCTS.filter((p) => p.type === c.key).length }));
   readonly tipo = computed(() => this.query().get('tipo'));
   readonly orden = computed(() => this.query().get('orden') ?? '');
+  readonly q = computed(() => this.query().get('q') ?? '');
   readonly current = computed(() => CATEGORIES.find((c) => c.slug === this.tipo()));
-  private readonly list = computed(() => sortProducts(filterByType(this.tipo()), this.orden()));
+  private readonly list = computed(() => sortProducts(searchProducts(filterByType(this.tipo()), this.q()), this.orden()));
   readonly view = computed(() => paginate(this.list(), this.query().get('pagina')));
   readonly range = computed(() => {
     const { page, items } = this.view();
@@ -38,8 +39,10 @@ export class ProductsPage {
     usePageMeta()('Productos', 'Elementos de protección personal, dotación, calzado, extintores y señalización. Elija los productos y arme su cotización.');
   }
 
-  /** Cambiar el tipo o el orden vuelve a la primera página. */
-  set(param: 'tipo' | 'orden', value: string) {
-    this.router.navigate([], { queryParams: { [param]: value || null, pagina: null }, queryParamsHandling: 'merge' });
+  /** Cambiar el tipo, el orden o la búsqueda vuelve a la primera página. */
+  set(param: 'tipo' | 'orden' | 'q', value: string) {
+    // Escribir en el buscador no llena el historial: cada letra reemplaza la dirección.
+    // El texto va tal cual (con sus espacios) para no borrar lo que la persona está escribiendo.
+    this.router.navigate([], { queryParams: { [param]: value.trim() ? value : null, pagina: null }, queryParamsHandling: 'merge', replaceUrl: param === 'q' });
   }
 }

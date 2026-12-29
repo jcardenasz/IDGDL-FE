@@ -149,3 +149,15 @@ export function paginate(list: Product[], pagina: string | null) {
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(pagina)) || 1));
   return { items: list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, pages };
 }
+
+const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/** Productos cuyo nombre, descripción o tipo contienen todas las palabras buscadas, sin importar tildes. */
+export function searchProducts(list: Product[], q: string | null): Product[] {
+  const words = plain(q ?? '').split(/\s+/).filter(Boolean);
+  if (!words.length) return list;
+  return list.filter((p) => {
+    const text = plain(`${p.name} ${p.desc} ${categoryOf(p).label}`);
+    return words.every((w) => text.includes(w));
+  });
+}

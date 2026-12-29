@@ -21,6 +21,12 @@
     </nav>
 
     <div style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <form role="search" class="buscar" (submit)="$event.preventDefault()">
+        <label for="buscar" class="sr">Buscar productos</label>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="buscar" type="search" placeholder="Buscar: guantes de nitrilo, casco, extintor…" [value]="q()" (input)="set('q', $any($event.target).value)" autocomplete="off" />
+      </form>
+
       <div class="barra">
         <label class="solo-movil-cat">Tipo
           <select [value]="tipo() ?? ''" (change)="set('tipo', $any($event.target).value)">
@@ -40,6 +46,9 @@
         </label>
       </div>
 
+      @if (!view().items.length) {
+        <p class="vacio">No encontramos productos para «{{ q() }}»{{ current() ? ' en ' + current()!.label.toLowerCase() : '' }}. Pruebe con otra palabra o <a routerLink="/productos" [queryParams]="{ q: null, tipo: null, pagina: null }" queryParamsHandling="merge">vea todos los productos</a>.</p>
+      }
       <ul class="grilla">
         @for (p of view().items; track p.slug) {
           <li><app-product-card [product]="p" /></li>

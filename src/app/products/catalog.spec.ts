@@ -1,5 +1,5 @@
 import { CATEGORIES } from '../ui/zones';
-import { filterByType, paginate, PRODUCTS, productBySlug, sortProducts } from './catalog';
+import { filterByType, paginate, PRODUCTS, productBySlug, searchProducts, sortProducts } from './catalog';
 
 describe('catalog', () => {
   it('has unique slugs and every product belongs to a menu category', () => {
@@ -35,5 +35,15 @@ describe('catalog', () => {
     expect(paginate(all, '9').page).toBe(3);
     expect(paginate(all, 'x').page).toBe(1);
     expect(paginate([], null)).toEqual({ items: [], page: 1, pages: 1 });
+  });
+
+  it('searches by every word, without caring about accents or capitals', () => {
+    const names = (q: string | null) => searchProducts(PRODUCTS, q).map((p) => p.slug);
+    expect(names('GUANTE nitrilo')).toEqual(['guantes-de-nitrilo', 'guante-de-nitrilo-con-puno']);
+    expect(names('dielectrica')).toEqual(['bota-dielectrica']);
+    expect(names('extintores')).toContain('extintor-co2');
+    expect(names('  ').length).toBe(PRODUCTS.length);
+    expect(names(null).length).toBe(PRODUCTS.length);
+    expect(names('xyz')).toEqual([]);
   });
 });
