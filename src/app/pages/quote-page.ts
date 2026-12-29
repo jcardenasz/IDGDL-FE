@@ -18,7 +18,7 @@ export class QuotePage {
   readonly cart = inject(Cart);
   private readonly dotation = viewChild.required(Dotation);
   readonly lines = computed(() => this.cart.items().map((i) => ({ ...i, product: productBySlug(i.slug)! })));
-  readonly message = computed(() => buildQuoteMessage(this.cart.items(), this.dotation().rows(), this.dotation().embroidery()));
+  readonly message = computed(() => buildQuoteMessage(this.cart.items(), this.dotation().rows()));
   readonly empty = computed(
     () => !this.cart.items().length && !this.dotation().rows().some((r) => Object.values(r.qty).some((q) => +q > 0)),
   );

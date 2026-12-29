@@ -1,7 +1,6 @@
 import type { Zone } from '../ui/zone-icon';
 import { CATEGORIES } from '../ui/zones';
-export const SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] as const;
-export type Size = (typeof SIZES)[number];
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] as const;
 
 export interface Option {
   label: string;
