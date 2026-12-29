@@ -36,10 +36,14 @@ input, select, textarea { background: var(--bg); color: var(--ink); }
   .h1 { font-size: 34px !important; }
   .h2 { font-size: 28px !important; }
   .cab { column-gap: 12px !important; }
-  .cab img { width: 140px !important; height: 42px !important; }
+  .cab img { width: 168px !important; height: 37px !important; }
   .hero-in { padding-top: 64px !important; }
   .senales > div { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important; }
   .lista-cat .foto { flex-basis: 64px !important; height: 64px !important; }
+}
+/* En teléfonos angostos el logo baja para que la barra quede en una sola fila. */
+@media (max-width: 380px) {
+  .cab img { width: 145px !important; height: 32px !important; }
 }
 
 /* Botones: el color vive en clases para que :hover pueda cambiarlo (el estilo en línea lo impediría). */

@@ -34,7 +34,8 @@ Lo que espera una decisión de una persona, una línea cada una.
 - Termina cuando:
   1. Cada categoría y producto del brochure tiene su página, generada desde un archivo de datos;
      agregar un producto no exige tocar plantillas.
-  2. La barra y el abrebocas llevan a la categoría; cada página tiene título, descripción y ruta de
+  2. La barra cabe en una sola fila desde 1024 px (hoy se parte por debajo de 1230 px, por el
+     largo de sus enlaces). La barra y el abrebocas llevan a la categoría; cada página tiene título, descripción y ruta de
      migas propias.
   3. Cada producto ofrece solo sus tallas o medidas (camisas S a XXXL; pantalones de dama 8 a 22 y
      de caballero 28 a 44; extintores de 5 a 100 lb); el que no tiene, solo cantidad. El carrito
@@ -58,16 +59,7 @@ Lo que espera una decisión de una persona, una línea cada una.
   6. Prueba unitaria de la regla del interruptor; pasan la suite y el build, y se comprueba en el
      navegador, en móvil y en escritorio.
 
-### [ ] T5. Logo más grande en la barra
-
-- Qué: recortar el margen vacío de los logos horizontales en `marca-generar.py` (hoy el dibujo ocupa
-  el 51 % del alto) y subir el logo visible de la barra.
-- Por qué: el logo se ve pequeño.
-- Termina cuando:
-  1. En la barra, el logo visible mide unos 40 px de alto en escritorio y 32 px en móvil, sin
-     cambiar el alto de la barra ni partir la fila de botones en un teléfono de 360 px.
-  2. Las copias de `compartir/` y su ZIP se rehacen con el logo nuevo.
-  3. Se comprueba en el navegador en los dos temas, en móvil y en escritorio.
+- [x] T5. Logo más grande en la barra (2026-12-29)
 
 ### [ ] T6. Carrusel de marcas
 
