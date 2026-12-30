@@ -2,16 +2,21 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cart } from '../cart/cart';
 import { Icon } from '../ui/icon';
-import { categoryOf, Product } from './catalog';
+import { ZoneIcon } from '../ui/zone-icon';
+import { categoryOf, optionSummary, Product } from './catalog';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, ZoneIcon],
   template: `
     <article class="card">
       <a [routerLink]="['/productos', product().slug]" class="enlace-card">
-        <span class="foto-producto"><img [src]="'/img/productos/' + product().slug + '.webp'" alt="" width="240" height="200" loading="lazy" /></span>
-        <span class="txt"><span class="tipo">{{ category().label }}</span><strong [title]="product().name">{{ product().name }}</strong></span>
+        <span class="foto-producto"><img [src]="'/img/productos/' + product().slug + '.webp'" alt="" width="240" height="200" loading="lazy" />
+          @if (options()) {
+            <span class="opciones">{{ options() }}</span>
+          }
+        </span>
+        <span class="txt"><span class="tipo"><span class="ico"><app-zone-icon [name]="product().type" [size]="13" [stroke]="2.2" /></span>{{ category().label }}</span><strong [title]="product().name">{{ product().name }}</strong></span>
       </a>
       <div class="acc">
         @if (product().option; as o) {
@@ -36,7 +41,10 @@ import { categoryOf, Product } from './catalog';
     .card:hover, .card:focus-within { border-color: var(--link); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14, 35, 64, .12); }
     .enlace-card { display: flex; flex-direction: column; flex: 1; color: var(--ink); text-decoration: none; }
     .txt { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 10px; line-height: 1.3; }
-    .tipo { font-size: 13px; color: var(--muted); }
+    .tipo { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+    .ico { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1B4F8F; display: flex; align-items: center; justify-content: center; }
+    .foto-producto { position: relative; }
+    .opciones { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: #1B4F8F; color: #fff; font-size: 12px; font-weight: 600; }
     /* El nombre ocupa siempre dos líneas: todas las tarjetas miden lo mismo. */
     strong { font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.6em; }
     .enlace-card img { transition: transform .25s ease; }
@@ -59,6 +67,7 @@ export class ProductCard {
   private readonly cart = inject(Cart);
   readonly product = input.required<Product>();
   readonly category = computed(() => categoryOf(this.product()));
+  readonly options = computed(() => optionSummary(this.product()));
   // El botón refleja la lista real: si el producto ya está, un clic lo quita.
   readonly added = computed(() => this.cart.items().some((i) => i.slug === this.product().slug));
 

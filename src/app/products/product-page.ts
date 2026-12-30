@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BRANDS } from '../brands/brands';
 import { Cart } from '../cart/cart';
 import { usePageMeta } from '../seo';
 import { Icon } from '../ui/icon';
@@ -19,7 +20,10 @@ export class ProductPage {
     const p = this.product();
     return p && categoryOf(p);
   });
-  readonly brands = computed(() => BRANDS_BY_TYPE[this.product()?.type ?? 'cabeza'] ?? []);
+  // Una marca sin logo (Kodiak) queda solo con su nombre.
+  readonly brands = computed(() =>
+    (BRANDS_BY_TYPE[this.product()?.type ?? 'cabeza'] ?? []).map((name) => BRANDS.find((b) => b.name === name) ?? { name, src: '', width: 0, height: 0 }),
+  );
   readonly related = computed(() => PRODUCTS.filter((p) => p.type === this.product()?.type && p.slug !== this.slug()).slice(0, 4));
 
   readonly option = signal('');

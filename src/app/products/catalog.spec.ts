@@ -1,5 +1,5 @@
 import { CATEGORIES } from '../ui/zones';
-import { filterByType, paginate, PRODUCTS, productBySlug, searchProducts, sortProducts } from './catalog';
+import { filterByType, optionSummary, paginate, PRODUCTS, productBySlug, searchProducts, sortProducts } from './catalog';
 
 describe('catalog', () => {
   it('has unique slugs and every product belongs to a menu category', () => {
@@ -45,5 +45,14 @@ describe('catalog', () => {
     expect(names('  ').length).toBe(PRODUCTS.length);
     expect(names(null).length).toBe(PRODUCTS.length);
     expect(names('xyz')).toEqual([]);
+  });
+
+  it('summarizes the options of a product with the right plural', () => {
+    const summary = (slug: string) => optionSummary(productBySlug(slug)!);
+    expect(summary('camisa-oxford-dama')).toBe('6 tallas');
+    expect(summary('bota-de-caucho-con-puntera')).toBe('3 colores');
+    expect(summary('extintor-co2')).toBe('6 capacidades');
+    expect(summary('capuchon')).toBe('2 materiales');
+    expect(summary('casco-convencional')).toBe('');
   });
 });
