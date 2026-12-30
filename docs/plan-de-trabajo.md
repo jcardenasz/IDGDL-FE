@@ -45,3 +45,11 @@ Lo que espera una decisión de una persona, una línea cada una.
 - [x] T3. Sitio de varias páginas: productos con filtro, 70 fichas y carrito de cotización (2026-12-29)
 - [x] T8. Dotación por prenda y talla en Cotizar (2026-12-29)
 - [x] T9. Franja superior con mensajes que rotan; se editan en `src/app/anuncios/mensajes.ts` (2026-12-29)
+
+### [ ] T10. Listo para que Google indexe idl-dotaciones.com
+
+- Qué: quitar el `noindex` del dominio y dejarlo en `*.pages.dev`; `robots.txt`, `sitemap.xml` y URL
+  canónica por página. Por qué: salir a producción y recibir visitas desde buscadores.
+- Termina cuando: el HTML no trae `noindex`; `_headers` solo lo pone en `*.pages.dev`; `/robots.txt`
+  es texto y nombra el sitemap; el sitemap lista las 75 páginas con barra final (Cloudflare redirige
+  sin ella); cada página tiene una canónica en `https://idl-dotaciones.com`, sin `?tipo=` ni `#`.

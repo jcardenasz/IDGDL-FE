@@ -10,3 +10,11 @@ export function usePageMeta() {
     meta.updateTag({ name: 'description', content: description });
   };
 }
+
+export const SITE = 'https://idl-dotaciones.com';
+
+/** Cloudflare sirve cada página con barra final; filtros y anclas no son páginas aparte. */
+export function canonicalUrl(url: string): string {
+  const path = url.split(/[?#]/)[0].replace(/\/$/, '');
+  return `${SITE}${path}/`;
+}
