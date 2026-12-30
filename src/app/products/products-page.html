@@ -1,0 +1,74 @@
+<div class="sec" style="padding-top: 40px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 class="h2">{{ current()?.label ?? 'Productos' }}</h1>
+    <p style="margin: 0; color: var(--muted); font-size: 17px">
+      {{ current() ? current()!.desc + '.' : 'Todo lo que distribuimos, en un solo lugar.' }} Agregue lo que necesite a su cotización.
+    </p>
+  </div>
+
+  <div class="catalogo">
+    <nav aria-label="Tipo de producto" class="tipos">
+      <a routerLink="/productos" [queryParams]="{ tipo: null, pagina: null }" queryParamsHandling="merge" [attr.aria-current]="current() ? null : 'page'">
+        <span class="ico todos" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></span>
+        <span class="nombre">Todos</span><span class="cuenta">{{ total }}</span>
+      </a>
+      @for (c of categories; track c.key) {
+        <a routerLink="/productos" [queryParams]="{ tipo: c.slug, pagina: null }" queryParamsHandling="merge" [attr.aria-current]="current()?.key === c.key ? 'page' : null">
+          <span class="ico" aria-hidden="true"><app-zone-icon [name]="c.key" [size]="18" /></span>
+          <span class="nombre">{{ c.label }}</span><span class="cuenta">{{ c.count }}</span>
+        </a>
+      }
+    </nav>
+
+    <div style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <form role="search" class="buscar" (submit)="$event.preventDefault()">
+        <label for="buscar" class="sr">Buscar productos</label>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="buscar" type="search" placeholder="Buscar: guantes de nitrilo, casco, extintor…" [value]="q()" (input)="set('q', $any($event.target).value)" autocomplete="off" />
+      </form>
+
+      <div class="barra">
+        <label class="solo-movil-cat">Tipo
+          <select [value]="tipo() ?? ''" (change)="set('tipo', $any($event.target).value)">
+            <option value="">Todos ({{ total }})</option>
+            @for (c of categories; track c.key) {
+              <option [value]="c.slug">{{ c.label }} ({{ c.count }})</option>
+            }
+          </select>
+        </label>
+        <p role="status" class="rango">Mostrando {{ range() }}</p>
+        <label>Ordenar por
+          <select [value]="orden()" (change)="set('orden', $any($event.target).value)">
+            @for (s of sorts; track s.key) {
+              <option [value]="s.key">{{ s.label }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      @if (!view().items.length) {
+        <p class="vacio">No encontramos productos para «{{ q() }}»{{ current() ? ' en ' + current()!.label.toLowerCase() : '' }}. Pruebe con otra palabra.</p>
+        <a routerLink="/productos" [queryParams]="{ q: null, tipo: null, pagina: null }" queryParamsHandling="merge" class="btn btn-blue" style="align-self: flex-start; height: 44px; padding: 0 18px">Ver todos los productos</a>
+      }
+      <ul class="grilla">
+        @for (p of view().items; track p.slug) {
+          <li><app-product-card [product]="p" /></li>
+        }
+      </ul>
+
+      @if (view().pages > 1) {
+        <nav aria-label="Páginas" class="paginas">
+          @if (view().page > 1) {
+            <a routerLink="/productos" [queryParams]="{ pagina: view().page - 1 }" queryParamsHandling="merge" rel="prev">Anterior</a>
+          }
+          @for (n of pageNumbers(); track n) {
+            <a routerLink="/productos" [queryParams]="{ pagina: n === 1 ? null : n }" queryParamsHandling="merge" [attr.aria-current]="n === view().page ? 'page' : null" [attr.aria-label]="'Página ' + n">{{ n }}</a>
+          }
+          @if (view().page < view().pages) {
+            <a routerLink="/productos" [queryParams]="{ pagina: view().page + 1 }" queryParamsHandling="merge" rel="next">Siguiente</a>
+          }
+        </nav>
+      }
+    </div>
+  </div>
+</div>

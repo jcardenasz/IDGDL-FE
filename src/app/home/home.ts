@@ -1,19 +1,11 @@
 import { Component } from '@angular/core';
-import { Catalog } from '../catalog/catalog';
-import { Contact } from '../contact/contact';
-import { Dotation } from '../dotation/dotation';
-import { Header } from '../header/header';
-import { WaIcon } from '../ui/wa-icon';
+import { RouterLink } from '@angular/router';
+import { Brands } from '../brands/brands';
+import { Sedes } from '../sedes/sedes';
 import { ZoneIcon } from '../ui/zone-icon';
 import { ZONES } from '../ui/zones';
-import { waLink } from '../whatsapp';
 
-@Component({
-  selector: 'app-home',
-  imports: [Header, Catalog, Dotation, Contact, WaIcon, ZoneIcon],
-  templateUrl: './home.html',
-})
+@Component({ selector: 'app-home', imports: [RouterLink, Brands, Sedes, ZoneIcon], templateUrl: './home.html' })
 export class Home {
   readonly zones = ZONES;
-  readonly waHola = waLink('Hola, Induguantes del Llano. Quiero cotizar.');
 }

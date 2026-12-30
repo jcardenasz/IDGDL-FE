@@ -1,58 +1,52 @@
 <div class="cab" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
-  <a href="#inicio" aria-label="Induguantes del Llano, inicio" style="display: flex"><img src="img/idl-horizontal-negativo.svg" alt="Induguantes del Llano" width="172" height="52" style="width: 172px; height: 52px; object-fit: contain"></a>
+  <a routerLink="/" aria-label="Induguantes del Llano, inicio" style="display: flex"><img class="logo-color" src="img/idl-horizontal-color.svg" alt="Induguantes del Llano" width="213" height="47" style="width: 213px; height: 47px; object-fit: contain"><img class="logo-neg" src="img/idl-horizontal-negativo.svg" alt="Induguantes del Llano" width="213" height="47" style="width: 213px; height: 47px; object-fit: contain"></a>
   <nav aria-label="Principal" class="nav-desk nav-band" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 2px; font-size: 15px; font-weight: 500; flex: 1 1 auto">
-    <button type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-controls="menu-productos" class="l" [class.on]="menu()">Productos de protección personal<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" [style.transform]="menu() ? 'rotate(180deg)' : 'rotate(0deg)'"><path d="m6 9 6 6 6-6"></path></svg></button>
-    <a href="#servicios" class="l">Servicios</a>
-    <a href="#dotacion" class="l">Dotación para empresas</a>
-    <a href="#sedes" class="l">Sedes</a>
+    <button type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-controls="menu-productos" class="l" [class.on]="menu()">Productos<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" [style.transform]="menu() ? 'rotate(180deg)' : 'rotate(0deg)'"><path d="m6 9 6 6 6-6"></path></svg></button>
+    <a routerLink="/" fragment="servicios" class="l">Servicios</a>
+    <a routerLink="/nosotros" routerLinkActive="on" ariaCurrentWhenActive="page" class="l">Nosotros</a>
+    <a routerLink="/contacto" routerLinkActive="on" ariaCurrentWhenActive="page" class="l">Contacto</a>
   </nav>
   <div style="display: flex; align-items: center; gap: 8px; margin-left: auto">
-    <button type="button" (click)="toggleTema()" [attr.aria-label]="tema() === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'" class="btn-band" style="width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+    <button type="button" (click)="toggleTema()" [attr.aria-label]="tema() === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'" class="btn-band" style="width: 44px; height: 44px; flex: 0 0 auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
       <svg class="i-claro" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6Z"></path></svg>
       <svg class="i-oscuro" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
     </button>
-    <button type="button" class="solo-movil btn-band" (click)="mobile.set(!mobile())" [attr.aria-expanded]="mobile()" aria-controls="menu-movil" style="height: 44px; padding: 0 14px; gap: 8px; align-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; background: transparent; color: #FFFFFF; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</button>
+    <button type="button" class="solo-movil btn-band" (click)="mobile.set(!mobile())" [attr.aria-expanded]="mobile()" aria-controls="menu-movil" style="height: 44px; padding: 0 14px; gap: 8px; align-items: center; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</button>
     <a [href]="waHola" target="_blank" rel="noopener" class="solo-desk btn btn-head-wa" style="height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500">WhatsApp</a>
-    <a href="#contacto" class="solo-desk btn btn-amber" style="height: 44px; padding: 0 18px; font-size: 15px">Cotizar</a>
+    <a routerLink="/cotizar" class="solo-desk btn btn-amber" style="height: 44px; padding: 0 18px; font-size: 15px; gap: 8px">Cotizar@if (cart.count()) {<span class="cuenta"><span class="sr">, productos en la lista: </span>{{ cart.count() }}</span>}</a>
   </div>
 </div>
 
 @if (menu()) {
-  <div id="menu-productos" style="position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(14,35,64,.14)">
+  <div id="menu-productos" style="position: absolute; left: 0; right: 0; top: 100%; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(14,35,64,.14)">
     <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 24px; display: flex; flex-wrap: wrap; gap: 24px">
       <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 14px; color: var(--muted); padding: 0 12px">Protección personal</span>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px">
           @for (z of zones; track z.key) {
-            <a href="#catalogo" (click)="menu.set(false)" (mouseenter)="zone.set(z.key)" (focus)="zone.set(z.key)" [style.background]="zone() === z.key ? 'var(--soft)' : 'transparent'" style="display: flex; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--ink); text-decoration: none">
+            <a routerLink="/productos" [queryParams]="{ tipo: z.slug }" (click)="menu.set(false)" (mouseenter)="zone.set(z.key)" (focus)="zone.set(z.key)" [style.background]="zone() === z.key ? 'var(--soft)' : 'transparent'" style="display: flex; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--ink); text-decoration: none">
               <span style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #1B4F8F; display: flex; align-items: center; justify-content: center"><app-zone-icon [name]="z.key" /></span>
               <span style="display: flex; flex-direction: column"><strong style="font-weight: 600">{{ z.label }}</strong><span style="font-size: 14px; color: var(--muted)">{{ z.desc }}</span></span>
             </a>
           }
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 12px 12px 0; margin-top: 6px; border-top: 1px solid var(--line); font-size: 15px">
-          <span style="color: var(--muted)">También:</span>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Camisas y pantalones</a>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Extintores</a>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Señalización</a>
-          <a href="#catalogo" (click)="menu.set(false)" style="color: var(--ink)">Botiquines y control de derrames</a>
-        </div>
+        <a routerLink="/productos" (click)="menu.set(false)" class="ver-todos">Ver todos los productos</a>
       </div>
     </div>
   </div>
 }
 
 @if (mobile()) {
-  <nav id="menu-movil" aria-label="Menú" class="solo-movil panel-movil" style="flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 12px 24px 20px; background: var(--bg); max-height: 75vh; overflow-y: auto">
-    <span style="font-size: 14px; color: var(--muted)">Productos de protección personal</span>
+  <nav id="menu-movil" aria-label="Menú" class="solo-movil panel-movil" style="flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 12px 24px 20px; background: var(--card); max-height: 75vh; overflow-y: auto">
+    <span style="font-size: 14px; color: var(--muted)">Productos</span>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line)">
       @for (z of zones; track z.key) {
-        <a href="#catalogo" (click)="mobile.set(false)" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; font-weight: 600; line-height: 1.2"><span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1B4F8F; display: flex; align-items: center; justify-content: center"><app-zone-icon [name]="z.key" [size]="18" /></span>{{ z.label }}</a>
+        <a routerLink="/productos" [queryParams]="{ tipo: z.slug }" (click)="mobile.set(false)" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; font-weight: 600; line-height: 1.2"><span style="flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1B4F8F; display: flex; align-items: center; justify-content: center"><app-zone-icon [name]="z.key" [size]="18" /></span>{{ z.label }}</a>
       }
     </div>
-    <a href="#servicios" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Servicios</a>
-    <a href="#dotacion" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Dotación para empresas</a>
-    <a href="#sedes" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Sedes</a>
-    <a href="#contacto" (click)="mobile.set(false)" class="btn btn-blue" style="margin-top: 16px; display: flex; height: 48px">Cotizar</a>
+    <a routerLink="/productos" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Todos los productos</a>
+    <a routerLink="/" fragment="servicios" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Servicios</a>
+    <a routerLink="/nosotros" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Nosotros</a>
+    <a routerLink="/contacto" (click)="mobile.set(false)" style="display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 600">Contacto</a>
+    <a routerLink="/cotizar" (click)="mobile.set(false)" class="btn btn-blue" style="margin-top: 16px; display: flex; height: 48px; gap: 8px">Cotizar@if (cart.count()) {<span class="cuenta"><span class="sr">, productos en la lista: </span>{{ cart.count() }}</span>}</a>
   </nav>
 }

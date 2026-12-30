@@ -1,0 +1,30 @@
+<section class="nos-hero">
+  <div class="nos-in">
+    <h1 class="h1">Nosotros</h1>
+    <p class="nos-lema">Su seguridad es nuestro compromiso.</p>
+    <p>
+      Induguantes del Llano es una empresa casanareña dedicada al suministro de dotaciones para seguridad industrial y a
+      soluciones integrales para la protección y el bienestar de los trabajadores.
+    </p>
+    <p>
+      Queremos ser el aliado confiable de las empresas de la región, con productos de calidad que cumplen las normas que
+      exige cada trabajo.
+    </p>
+  </div>
+</section>
+
+<div class="sec" style="display: flex; flex-direction: column; gap: 28px">
+  <h2 class="h2">Lo que hacemos</h2>
+  <ul class="oferta">
+    @for (o of offer; track o.title) {
+      <li [style.--img]="'url(' + o.img + ')'">
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.text }}</p>
+      </li>
+    }
+  </ul>
+</div>
+
+<section aria-label="Marcas que distribuimos" style="background: var(--soft); border-top: 1px solid var(--line)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 32px 0"><app-brands /></div>
+</section>

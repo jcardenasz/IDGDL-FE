@@ -1,0 +1,56 @@
+.catalogo { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+
+/* Lista de tipos: ícono, nombre y cuántos productos tiene. */
+.tipos { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 2px; }
+.tipos a {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 8px;
+  color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color .15s ease;
+}
+.tipos a:hover { background: var(--soft); }
+.tipos a:active { background: var(--line); }
+.tipos a[aria-current] { background: #1B4F8F; color: #FFFFFF; font-weight: 600; }
+.ico { flex: 0 0 30px; height: 30px; border-radius: 50%; background: #1B4F8F; display: flex; align-items: center; justify-content: center; }
+.ico.todos { color: #FFFFFF; }
+.tipos a[aria-current] .ico { box-shadow: 0 0 0 2px #FFFFFF; }
+.nombre { flex: 1; line-height: 1.25; }
+.cuenta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tipos a[aria-current] .cuenta { color: #FFFFFF; }
+
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.barra label { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+.barra select { height: 42px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; font-weight: 500; cursor: pointer; }
+.barra select:hover { border-color: var(--link); }
+.rango { margin: 0; color: var(--muted); font-size: 15px; }
+.solo-movil-cat { display: none !important; }
+
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+
+.paginas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 8px; }
+.paginas a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 12px;
+  box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); font-weight: 600;
+  text-decoration: none; transition: background-color .15s ease, border-color .15s ease;
+}
+.paginas a:hover { border-color: var(--link); background: var(--soft); }
+.paginas a:active { background: var(--line); }
+.paginas a[aria-current] { border-color: #1B4F8F; background: #1B4F8F; color: #FFFFFF; }
+
+@media (max-width: 900px) {
+  .catalogo { grid-template-columns: minmax(0, 1fr); }
+  .tipos { display: none; }
+  .solo-movil-cat { display: flex !important; }
+  .rango { flex: 1 1 100%; order: 3; }
+  .grilla { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tipos a, .paginas a { transition: none; }
+}
+
+.buscar { position: relative; display: flex; align-items: center; }
+.buscar svg { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
+.buscar input { width: 100%; height: 50px; box-sizing: border-box; padding: 0 16px 0 46px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 16px; }
+.buscar input:hover { border-color: var(--link); }
+.buscar input:focus-visible { outline-offset: 0; border-color: var(--link); }
+.vacio { margin: 0; padding: 24px; border: 1px dashed var(--line-strong); border-radius: 10px; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tipos a[aria-current]:hover, .paginas a[aria-current]:hover { background: #163F73; border-color: #163F73; }

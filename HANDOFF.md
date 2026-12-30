@@ -7,22 +7,30 @@ Se reescribe al cerrar cada sesión, hasta 60 líneas. Los relevos anteriores es
 
 ## Estado
 
-Portada nueva construida en `rediseno` (prerender estático en `dist/IDGDL-FE/browser`); falta publicarla en Cloudflare Pages (T1).
+Portada nueva fusionada en `main` y publicada como prueba (`noindex`) en idl-dotaciones.com. Sigue T3.
 
 ## Qué está desplegado
 
-Rama `rediseno` (prueba, `noindex`) en Cloudflare Pages, proyecto `idl-dotaciones`: https://idl-dotaciones.pages.dev, subida directa
-con `npx wrangler pages deploy <carpeta> --project-name idl-dotaciones --branch main`. Falta conectar idl-dotaciones.com en Custom domains.
-Para retirarla: quitar el dominio o borrar el proyecto en Cloudflare.
+`main` en Cloudflare Pages, proyecto `idl-dotaciones`, conectado a GitHub: https://idl-dotaciones.com y www, más
+https://idl-dotaciones.pages.dev. Es una prueba: `noindex` en las páginas y `X-Robots-Tag` en `public/_headers`.
+Volver atrás: en Cloudflare, Deployments → la versión anterior → Rollback.
 
 ## Lo primero
 
-1. T1. Versión de prueba en idl-dotaciones.com.
+1. T3. Definir con el usuario las páginas, la ficha de producto y la fuente del catálogo; luego el plan.
 
 ## Ramas
 
-- `rediseno`: la versión nueva (T1), con la portada hecha y sin publicar.
+- `main`: el sitio nuevo (PR #2 fusionado).
+- `rediseno`: ya fusionada; se puede borrar.
+- `cierre-2026-12-28`: este relevo y el plan al día, pendiente de fusionar.
 
 ## Avisos
 
-El diseño aprobado está en el canvas del proyecto; `main` conserva el sitio anterior.
+- **Antes de cualquier push a `main`:** el proyecto `idl-dotaciones` de Cloudflare debe tener salida
+  `dist/IDGDL-FE/browser` y `NODE_VERSION=24`; si no, el build automático tumba el sitio (404).
+  Volver atrás: `npx wrangler pages deploy dist/IDGDL-FE/browser --project-name idl-dotaciones --branch main`.
+- Un error de prerender sale como líneas `ERROR` en el log y el build igual dice «complete»: revisar el log.
+- El formulario termina en WhatsApp hasta tener clave de Web3Forms.
+- Este repo empuja con la cuenta de gh activa (`credential.helper` local); la identidad de commits es
+  `jcardenasz <jcardenasz@unal.edu.co>`, configurada solo en este repo.

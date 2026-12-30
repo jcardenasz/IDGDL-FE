@@ -1,17 +1,15 @@
 <section id="contacto" style="background: var(--soft); border-top: 1px solid var(--line)">
 <div class="sec" style="display: flex; flex-wrap: wrap; gap: 40px">
-<form novalidate (submit)="send($event)" style="flex: 999 1 560px; min-width: 0; background: var(--bg); border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<form novalidate (submit)="send($event)" style="flex: 999 1 560px; min-width: 0; background: var(--card); border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<h2 class="h2" style="font-size: 32px">Cotizar</h2>
+<h2 class="h2" style="font-size: 32px">Escríbanos</h2>
 <p style="margin: 0; color: var(--muted)">Los campos con asterisco son obligatorios. Le respondemos por correo o WhatsApp.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Nombre *<input type="text" autocomplete="name" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
+<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Nombre *<input name="nombre" required [attr.aria-invalid]="missing().includes('nombre')" type="text" autocomplete="name" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
 <label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Empresa<input name="empresa" type="text" autocomplete="organization" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">NIT (para facturar)<input type="text" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Celular o WhatsApp *<input type="tel" autocomplete="tel" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
+<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Celular o WhatsApp *<input name="celular" required [attr.aria-invalid]="missing().includes('celular')" type="tel" autocomplete="tel" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
 <label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Correo<input name="correo" type="email" autocomplete="email" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Número de trabajadores<input name="trabajadores" type="number" min="1" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; font-weight: 400"></label>
 </div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">¿Qué necesita? *<textarea name="necesidad" required [attr.aria-invalid]="missing().includes('necesidad')" rows="4" placeholder="Productos, cantidades, tallas o el servicio que requiere" style="border: 1px solid var(--line-strong); border-radius: 6px; padding: 12px; font-weight: 400; resize: vertical"></textarea></label>
 <button type="submit" class="btn btn-blue" style="align-self: flex-start; height: 48px; padding: 0 28px">Enviar cotización</button>
@@ -23,7 +21,7 @@
 <dl style="margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px">
 <dt style="color: var(--muted)">WhatsApp</dt><dd style="margin: 0; font-weight: 600">320 839 5157</dd>
 <dt style="color: var(--muted)">Teléfonos</dt><dd style="margin: 0">312 658 6679<br>311 763 5216</dd>
-<dt style="color: var(--muted)">Correo</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere"><a href="mailto:comercialinduguantes@gmail.com">comercialinduguantes@gmail.com</a></dd>
+<dt style="color: var(--muted)">Correo</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere"><a href="mailto:comercialinduguantes@gmail.com" class="enlace" style="color: var(--link); font-weight: 600">comercialinduguantes@gmail.com</a></dd>
 </dl>
 <a [href]="waHola" target="_blank" rel="noopener" class="btn btn-wa" style="gap: 10px; height: 48px"><app-wa-icon />Escribir por WhatsApp</a>
 </aside>
