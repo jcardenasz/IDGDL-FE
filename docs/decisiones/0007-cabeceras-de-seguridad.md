@@ -22,5 +22,4 @@ quitarlos es reescribir el sitio para una ganancia mínima, porque los scripts y
 
 ## Cuándo revisarla
 
-Si el sitio agrega un servicio externo (analítica, formulario por correo, chat): hay que sumarlo a la
-CSP. HSTS no se deshace quitando la cabecera: los navegadores la recuerdan un año.
+Si entra un servicio externo (analítica, correo, chat), sumarlo a la CSP. HSTS dura un año en el navegador.
