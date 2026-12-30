@@ -1,6 +1,6 @@
 # Plan de trabajo
 
-Estado: vigente · Revisado: 2026-12-29
+Estado: vigente · Revisado: 2026-12-30
 
 Cada tarea dice qué, por qué y «termina cuando» (criterios de aceptación que se pueden comprobar), en
 unas 15 líneas. Lo que pasó va al historial, no aquí. Al terminar, la tarea queda en una línea:
@@ -15,6 +15,8 @@ Lo que espera una decisión de una persona, una línea cada una.
 - Teléfono de cada sede.
 - Revisión de la empresa a las descripciones de productos y a las fotos asignadas por criterio.
 - Logo de Kodiak para el carrusel.
+- Marca de cada producto (lista producto → marca): habilita el logo del fabricante en la tarjeta y el filtro por marca.
+- Cuál foto es de la sede de la Carrera 20, para sus datos estructurados.
 - Datos para ampliar el texto: normas que cumplen, clientes o certificaciones.
 
 ## Tareas
@@ -64,14 +66,5 @@ Lo que espera una decisión de una persona, una línea cada una.
      cantidad en plural correcto. Prueba unitaria de la etiqueta.
   2. La ficha muestra los logos de las marcas de su tipo; una marca sin logo (Kodiak) sale en texto.
   3. Pasan la suite y el build, y se ve bien en el navegador, en móvil y en escritorio, en los dos temas.
-
-### [ ] T15. Google reconoce el sitio como el oficial de la empresa
-
-- Qué: datos estructurados del sitio (nombre «Induguantes del Llano», también «IDL»), de la empresa
-  (logo y WhatsApp) y de las dos sedes (dirección y horario); etiquetas Open Graph con la imagen de
-  1200×628 para que el enlace se vea con imagen en WhatsApp y redes.
-- Por qué: que la búsqueda por el nombre lleve a idl-dotaciones.com y lo conecte con el Perfil de Google.
-- Termina cuando:
-  1. Todas las páginas traen el JSON-LD válido (WebSite, Organization y dos Store) y `og:image` absoluto.
-  2. `og:title` y `og:description` cambian con cada página.
-  3. Pasan la suite y el build; tras publicar, la prueba de resultados enriquecidos no marca errores.
+     Falta solo verlo en un celular: está publicado y revisado en escritorio en los dos temas.
+- [x] T15. Datos estructurados de la empresa y las sedes, y Open Graph; la prueba de Google da 6 válidos sin errores (2026-12-30)
