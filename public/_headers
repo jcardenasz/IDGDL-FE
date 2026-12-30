@@ -1,7 +1,12 @@
+# La CSP permite solo lo que el sitio usa: Google Fonts, los mapas de Google en iframe, el script del tema
+# (por su hash) y el onload con que Angular carga el CSS. scripts/csp-check.mjs falla el build si falta un hash.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-UO0JpaPibcf29IELPEdTVcfq3B2z1PSVp/iD07LRLxI=' 'sha256-png0psSTgyPntOA6+2gxBbEOfpa6n0SxI3nbTHb4aug=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
 # Las vistas previas no se indexan: solo idl-dotaciones.com.
 https://:project.pages.dev/*
