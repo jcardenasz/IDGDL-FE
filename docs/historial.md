@@ -15,3 +15,15 @@ dónde está el detalle: commit, decisión o runbook. Las entradas viejas no se 
 - **Despliegue.** Prueba con `noindex` en idl-dotaciones.com y www (Cloudflare Pages, proyecto `idl-dotaciones`), conectado a GitHub.
 - **Incidente.** El primer build automático desde `main` publicó una carpeta sin `index.html` (salida mal configurada): el dominio dio 404 unos minutos. Se restauró subiendo `dist/IDGDL-FE/browser` con wrangler; falta corregir la salida en Cloudflare.
 - **Git.** PR #2 (`rediseno` → `main`) fusionado; commits con la identidad personal jcardenasz.
+
+## 2026-12-29 — Sitio de varias páginas y salida a producción
+
+- **Código.** Tema claro (T7), carrusel de marcas (T6), franja de anuncios (T9), logo de 272 px y menú del celular con ícono (T11).
+- **Decisión.** Sitio de varias páginas con productos filtrados por URL, 70 fichas y carrito de cotización (0005, T3); dotación por prenda y talla en Cotizar (0006, T8).
+- **Incidente.** El formulario de contacto nunca se pudo enviar, ni en la primera versión publicada: nombre y celular no tenían `name` y siempre salían vacíos. Corregido con prueba en `src/app/contact/contact.spec.ts` (commit 9d5e36e).
+- **Despliegue.** T10: `noindex` solo en `*.pages.dev`, `robots.txt`, sitemap generado en el build (`scripts/sitemap.mjs`) y canónicas con barra final. PR #3 a #6 fusionados; idl-dotaciones.com ya es indexable.
+- **Despliegue.** Regla en Cloudflare: `www` redirige con 301 a `idl-dotaciones.com`. La configuración del build de Pages se revisó y estaba bien.
+- **Decisión.** Cabeceras de seguridad y CSP con hashes, con chequeo en el build (0007, T12); securityheaders.com pasó de C a A.
+- **Código.** T13: H1 «Dotación y equipo de protección personal para sus empleados», años y sectores, y preguntas frecuentes con datos estructurados FAQPage (`src/app/faq/`).
+- **Lección.** `git commit -a` no incluye archivos nuevos: `scripts/csp-check.mjs` quedó fuera y el build de Cloudflare falló (sin tocar producción). Usar `git add -A` y revisar `git status`.
+- **Lección.** Cloudflare deja las imágenes 4 horas en el caché del navegador: tras cambiar el logo negativo, se seguía viendo el viejo. Al cambiar una imagen, darle otro nombre de archivo.

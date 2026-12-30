@@ -10,9 +10,12 @@ unas 15 líneas. Lo que pasó va al historial, no aquí. Al terminar, la tarea q
 
 Lo que espera una decisión de una persona, una línea cada una.
 
-- Fotos reales y datos marcados [por confirmar] en el diseño.
 - Clave de Web3Forms para el formulario por correo.
 - Tallas de botas, que el brochure no trae (los guantes no llevan talla).
+- Teléfono de cada sede.
+- Revisión de la empresa a las descripciones de productos y a las fotos asignadas por criterio.
+- Logo de Kodiak para el carrusel.
+- Datos para ampliar el texto: normas que cumplen, clientes o certificaciones.
 
 ## Tareas
 
@@ -45,12 +48,7 @@ Lo que espera una decisión de una persona, una línea cada una.
 - [x] T8. Dotación por prenda y talla en Cotizar (2026-12-29)
 - [x] T9. Franja superior con mensajes que rotan; se editan en `src/app/anuncios/mensajes.ts` (2026-12-29)
 
-### [ ] T10. Listo para que Google indexe idl-dotaciones.com
-
-- Qué: quitar el `noindex` del dominio y dejarlo en `*.pages.dev`; `robots.txt`, `sitemap.xml` y URL
-  canónica por página. Por qué: salir a producción y recibir visitas desde buscadores.
-- Termina cuando: el HTML no trae `noindex`; `_headers` solo lo pone en `*.pages.dev`; `/robots.txt`
-  es texto y nombra el sitemap; el sitemap lista las 75 páginas con barra final (Cloudflare redirige
-  sin ella); cada página tiene una canónica en `https://idl-dotaciones.com`, sin `?tipo=` ni `#`.
-- Hecho fuera del código: `www` redirige con 301 a `idl-dotaciones.com` (regla en Cloudflare). Falta
-  comprobar en el dominio, tras unir a `main`, que ya no llega `noindex`.
+- [x] T10. Sitio indexable: `noindex` solo en `*.pages.dev`, `robots.txt`, sitemap y canónicas (2026-12-29)
+- [x] T11. Logo de 272 px en la barra y menú del celular solo con ícono (2026-12-29)
+- [x] T12. Cabeceras de seguridad con CSP y chequeo en el build; securityheaders.com da A (2026-12-29)
+- [x] T13. H1 con palabras clave, años y sectores, y preguntas frecuentes con datos estructurados (2026-12-29)
