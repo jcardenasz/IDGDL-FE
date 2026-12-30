@@ -11,7 +11,7 @@ const names = BRANDS.map((b) => b.name);
 export const FAQS: Faq[] = [
   {
     q: '¿Dónde están ubicados?',
-    a: 'Tenemos dos sedes en Yopal, Casanare: Carrera 19 #22-80 y Carrera 20 #21-54. Atendemos de lunes a viernes de 9:00 a. m. a 6:00 p. m. y los sábados de 9:00 a. m. a 1:00 p. m.',
+    a: 'Tenemos dos sedes en Yopal, Casanare: Carrera 19 #22-80 esquina y Carrera 20 #21-54. Atendemos de lunes a viernes de 9:00 a. m. a 6:00 p. m. y los sábados de 9:00 a. m. a 1:00 p. m.',
   },
   {
     q: '¿Cómo pido una cotización?',
