@@ -1,11 +1,11 @@
 <div class="marquee">
   <div class="track">
-    <!-- La segunda lista es la copia que cierra el bucle: los lectores de pantalla no la leen. -->
+    <!-- La segunda lista es la copia que cierra el bucle: aria-hidden evita que los lectores la lean dos veces. -->
     @for (copy of [false, true]; track copy) {
       <ul [attr.aria-hidden]="copy || null">
         @for (b of brands; track b.name) {
           <li>
-            <img [src]="b.src" [alt]="copy ? '' : b.name" [width]="b.width" [height]="b.height" loading="lazy" />
+            <img [src]="b.src" [alt]="b.name" [width]="b.width" [height]="b.height" loading="lazy" />
             <span aria-hidden="true">{{ b.name }}</span>
           </li>
         }
