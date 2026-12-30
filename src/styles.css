@@ -45,13 +45,13 @@ input, select, textarea { background: var(--card); color: var(--ink); }
   .h1 { font-size: 34px !important; }
   .h2 { font-size: 28px !important; }
   .cab { column-gap: 12px !important; }
-  .cab img { width: 168px !important; height: 37px !important; }
+  .cab img { width: 210px !important; height: 46px !important; }
   .hero-in { padding-top: 64px !important; }
   .senales > div { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important; }
 }
 /* En teléfonos angostos el logo baja para que la barra quede en una sola fila. */
 @media (max-width: 380px) {
-  .cab img { width: 145px !important; height: 32px !important; }
+  .cab img { width: 160px !important; height: 35px !important; }
 }
 
 /* Botones: el color vive en clases para que :hover pueda cambiarlo (el estilo en línea lo impediría).
@@ -72,6 +72,10 @@ input, select, textarea { background: var(--card); color: var(--ink); }
 .btn-head-wa:hover, .btn-head-wa:focus-visible { background: #1F7A45; border-color: #1F7A45; color: #FFFFFF; }
 .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 6; width: 56px; height: 56px; border-radius: 28px; background: #1F7A45; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(14,35,64,.3); }
 .wa-float:hover { background: #23904F; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(14,35,64,.4); }
+
+/* Logo de la barra: grande en escritorio; entre 761 y 1099 px baja un poco para que la barra quepa en una fila. */
+:is(.logo-color, .logo-neg) { width: 272px; height: 60px; object-fit: contain; }
+@media (max-width: 1099px) { :is(.logo-color, .logo-neg) { width: 236px; height: 52px; } .cab { column-gap: 16px !important; } }
 
 /* El ícono de tema y el logo de la barra siguen a data-tema de <html>, que existe antes de que cargue Angular.
    Van aquí porque el CSS encapsulado del componente no coincide con :root. */
