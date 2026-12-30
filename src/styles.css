@@ -1,6 +1,6 @@
 /* Variables de tema: el diseño aprobado, claro y oscuro. `data-tema` va en <html>. */
 :root {
-  --bg: #EBF2FA; --soft: #DFEAF6; --card: #F5F9FD; --slot: #E3EAF4; --slot2: #E1E8F1; --slot3: #E9EEF5;
+  --bg: #EBF2FA; --soft: #DFEAF6; --card: #F5F9FD; --slot3: #E9EEF5;
   --line: #DCE3EC; --line-strong: #C2CCD8; --ink: #0E2340; --muted: #435770; --link: #1B4F8F;
   --header: #EBF2FA; --error: #B42318; color-scheme: light;
   /* Bloques que en oscuro son azul noche: en claro, el mismo tono muy claro. */
@@ -10,7 +10,7 @@
   --pie: #D6E3F1; --pie-ink: #44505F; --pie-strong: #0E2340; --pie-line: #C2CCD8;
 }
 :root[data-tema="oscuro"] {
-  --bg: #0B1628; --soft: #0F1E35; --card: #0B1628; --slot: #1A2B45; --slot2: #1C2E49; --slot3: #172840;
+  --bg: #0B1628; --soft: #0F1E35; --card: #0B1628; --slot3: #172840;
   --line: #22354F; --line-strong: #34496A; --ink: #E3ECF7; --muted: #A3B1C6; --link: #8DB8E8;
   --header: #0E2340; --error: #FDA29B; color-scheme: dark;
   --top: #0A1A30; --top-ink: #C9D4E3; --top-strong: #FFFFFF;

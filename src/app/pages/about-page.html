@@ -17,7 +17,7 @@
   <h2 class="h2">Lo que hacemos</h2>
   <ul class="oferta">
     @for (o of offer; track o.title) {
-      <li [style.--img]="o.img ? 'url(' + o.img + ')' : null">
+      <li [style.--img]="'url(' + o.img + ')'">
         <h3>{{ o.title }}</h3>
         <p>{{ o.text }}</p>
       </li>
