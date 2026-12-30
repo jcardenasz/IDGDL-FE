@@ -52,3 +52,15 @@ Lo que espera una decisión de una persona, una línea cada una.
 - [x] T11. Logo de 272 px en la barra y menú del celular solo con ícono (2026-12-29)
 - [x] T12. Cabeceras de seguridad con CSP y chequeo en el build; securityheaders.com da A (2026-12-29)
 - [x] T13. H1 con palabras clave, años y sectores, y preguntas frecuentes con datos estructurados (2026-12-29)
+
+### [ ] T14. Tarjetas de producto más completas, sin datos nuevos
+
+- Qué: en la tarjeta, el ícono de la categoría junto a su nombre y una etiqueta sobre la foto con
+  las opciones («6 tallas», «3 colores»); en la ficha, los logos de las marcas en vez del texto.
+- Por qué: las tarjetas se veían simples. La marca de cada producto no se sabe todavía, así que el
+  logo del fabricante por producto y el filtro por marca esperan esa lista de la empresa.
+- Termina cuando:
+  1. Cada tarjeta muestra el ícono de su categoría; las que tienen opciones, la etiqueta con la
+     cantidad en plural correcto. Prueba unitaria de la etiqueta.
+  2. La ficha muestra los logos de las marcas de su tipo; una marca sin logo (Kodiak) sale en texto.
+  3. Pasan la suite y el build, y se ve bien en el navegador, en móvil y en escritorio, en los dos temas.

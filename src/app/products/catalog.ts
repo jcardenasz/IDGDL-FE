@@ -161,3 +161,10 @@ export function searchProducts(list: Product[], q: string | null): Product[] {
     return words.every((w) => text.includes(w));
   });
 }
+
+/** Cuántas opciones trae el producto, en plural («6 tallas», «3 colores»); vacío si no tiene. */
+export function optionSummary(p: Product): string {
+  if (!p.option) return '';
+  const label = p.option.label.toLowerCase();
+  return `${p.option.values.length} ${label}${/[aeiou]$/.test(label) ? 's' : 'es'}`;
+}

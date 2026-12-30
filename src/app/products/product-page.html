@@ -17,7 +17,21 @@
         <h1 class="h2">{{ p.name }}</h1>
         <p style="margin: 0; font-size: 18px; color: var(--muted)">{{ p.desc }}</p>
         @if (brands().length) {
-          <p style="margin: 0"><strong style="font-weight: 600">Marcas:</strong> {{ brands().join(', ') }}</p>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <strong style="font-weight: 600">Marcas que manejamos</strong>
+            <!-- Fondo blanco en los dos temas, como en el carrusel: varios logos son oscuros. -->
+            <ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none">
+              @for (b of brands(); track b.name) {
+                <li style="display: flex; align-items: center; height: 48px; padding: 0 12px; background: #fff; color: #0E2340; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; font-size: 14px">
+                  @if (b.src) {
+                    <img [src]="b.src" [alt]="b.name" [width]="b.width * 0.65" [height]="b.height * 0.65" loading="lazy" />
+                  } @else {
+                    {{ b.name }}
+                  }
+                </li>
+              }
+            </ul>
+          </div>
         }
 
         <form (submit)="$event.preventDefault(); add()" novalidate style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--card)">
