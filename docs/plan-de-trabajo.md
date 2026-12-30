@@ -64,3 +64,14 @@ Lo que espera una decisión de una persona, una línea cada una.
      cantidad en plural correcto. Prueba unitaria de la etiqueta.
   2. La ficha muestra los logos de las marcas de su tipo; una marca sin logo (Kodiak) sale en texto.
   3. Pasan la suite y el build, y se ve bien en el navegador, en móvil y en escritorio, en los dos temas.
+
+### [ ] T15. Google reconoce el sitio como el oficial de la empresa
+
+- Qué: datos estructurados del sitio (nombre «Induguantes del Llano», también «IDL»), de la empresa
+  (logo y WhatsApp) y de las dos sedes (dirección y horario); etiquetas Open Graph con la imagen de
+  1200×628 para que el enlace se vea con imagen en WhatsApp y redes.
+- Por qué: que la búsqueda por el nombre lleve a idl-dotaciones.com y lo conecte con el Perfil de Google.
+- Termina cuando:
+  1. Todas las páginas traen el JSON-LD válido (WebSite, Organization y dos Store) y `og:image` absoluto.
+  2. `og:title` y `og:description` cambian con cada página.
+  3. Pasan la suite y el build; tras publicar, la prueba de resultados enriquecidos no marca errores.

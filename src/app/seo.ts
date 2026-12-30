@@ -8,6 +8,9 @@ export function usePageMeta() {
   return (name: string, description: string) => {
     title.setTitle(`${name} | Induguantes del Llano`);
     meta.updateTag({ name: 'description', content: description });
+    // Lo que muestran WhatsApp y las redes al compartir el enlace de esta página.
+    meta.updateTag({ property: 'og:title', content: `${name} | Induguantes del Llano` });
+    meta.updateTag({ property: 'og:description', content: description });
   };
 }
 
