@@ -11,7 +11,6 @@ unas 15 líneas. Lo que pasó va al historial, no aquí. Al terminar, la tarea q
 Lo que espera una decisión de una persona, una línea cada una.
 
 - Fotos reales y datos marcados [por confirmar] en el diseño.
-- Configuración del build en Cloudflare (salida `dist/IDGDL-FE/browser`, `NODE_VERSION=24`).
 - Clave de Web3Forms para el formulario por correo.
 - Tallas de botas, que el brochure no trae (los guantes no llevan talla).
 
@@ -53,3 +52,5 @@ Lo que espera una decisión de una persona, una línea cada una.
 - Termina cuando: el HTML no trae `noindex`; `_headers` solo lo pone en `*.pages.dev`; `/robots.txt`
   es texto y nombra el sitemap; el sitemap lista las 75 páginas con barra final (Cloudflare redirige
   sin ella); cada página tiene una canónica en `https://idl-dotaciones.com`, sin `?tipo=` ni `#`.
+- Hecho fuera del código: `www` redirige con 301 a `idl-dotaciones.com` (regla en Cloudflare). Falta
+  comprobar en el dominio, tras unir a `main`, que ya no llega `noindex`.
