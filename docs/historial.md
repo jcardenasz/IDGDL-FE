@@ -27,3 +27,14 @@ dónde está el detalle: commit, decisión o runbook. Las entradas viejas no se 
 - **Código.** T13: H1 «Dotación y equipo de protección personal para sus empleados», años y sectores, y preguntas frecuentes con datos estructurados FAQPage (`src/app/faq/`).
 - **Lección.** `git commit -a` no incluye archivos nuevos: `scripts/csp-check.mjs` quedó fuera y el build de Cloudflare falló (sin tocar producción). Usar `git add -A` y revisar `git status`.
 - **Lección.** Cloudflare deja las imágenes 4 horas en el caché del navegador: tras cambiar el logo negativo, se seguía viendo el viejo. Al cambiar una imagen, darle otro nombre de archivo.
+
+## 2026-12-30 — Tarjetas, favicon y presencia en Google
+
+- **Código.** T14: tarjetas con ícono de categoría y etiqueta de opciones («6 tallas», `optionSummary` en `src/app/products/catalog.ts`); la ficha muestra los logos de las marcas. El logo por producto y el filtro por marca esperan la lista producto → marca.
+- **Código.** Favicon nuevo: baldosa ámbar con «IDL» azul noche, letras engrosadas y centradas (`idl_favicon` en `marca-generar.py`); archivos renombrados a `public/idl-favicon-*.png` por el caché del navegador.
+- **Código.** Logo de 1200×628 para Google y enlaces (`idl-tarjeta-*` en `marca-generar.py`), también en `public/img/idl-tarjeta.png`.
+- **Código.** T15: JSON-LD de sitio, empresa y dos sedes, y Open Graph en `src/index.html`; `usePageMeta` pone `og:title` y `og:description` por página (`src/app/seo.ts`).
+- **Código.** La dirección visible de la Carrera 19 dice «esquina»; los enlaces a Google Maps quedan sin esa palabra.
+- **Despliegue.** PR #7 fusionado y publicado. La prueba de resultados enriquecidos de Google da 6 elementos válidos (empresas locales y organización) con avisos opcionales: falta foto en una sede y `priceRange`.
+- **Despliegue.** Search Console verificado por DNS; sitemap leído con 75 páginas y portada indexada.
+- **Lección.** Tras publicar en Cloudflare, un archivo nuevo puede responder unos minutos con el HTML de respaldo: esperar al despliegue (`wrangler pages deployment list`) antes de dar algo por roto.
