@@ -11,9 +11,9 @@ const missing = new Set();
 
 for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(join(root, file), 'utf8');
-  // Los <script type="application/json"> (estado de Angular) no se ejecutan y la CSP no los bloquea.
+  // Los <script> JSON (estado de Angular y datos estructurados) no se ejecutan y la CSP no los bloquea.
   for (const [, attrs, code] of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
-    if (!/type="application\/json"/.test(attrs) && !csp.includes(hash(code))) missing.add(`${hash(code)} (script en ${file})`);
+    if (!/type="application\/(ld\+)?json"/.test(attrs) && !csp.includes(hash(code))) missing.add(`${hash(code)} (script en ${file})`);
   }
   for (const [, code] of html.matchAll(/\son[a-z]+="([^"]*)"/g)) {
     if (!csp.includes(hash(code))) missing.add(`${hash(code)} (on*="${code}" en ${file})`);
