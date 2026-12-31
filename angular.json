@@ -44,6 +44,7 @@
                   "maximumError": "16kB"
                 }
               ],
+              "optimization": { "styles": { "inlineCritical": false } },
               "outputHashing": "all"
             },
             "development": {
