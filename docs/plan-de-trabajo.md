@@ -86,12 +86,12 @@ Lo que espera una decisión de una persona, una línea cada una.
 
 ### [ ] T18. El modo oscuro funciona en todos los navegadores
 
-- Qué: el CSS se carga con un `<link>` normal (`inlineCritical: false` en `angular.json`) y la CSP ya
-  no permite el `onload` que lo activaba (`'unsafe-hashes'`).
-- Por qué: Angular cargaba el CSS como `media="print"` y lo activaba con `onload`. En el Brave del
-  usuario ese `onload` no corre: solo quedaba el CSS crítico del prerender, sin las reglas de
-  `data-tema="oscuro"`, y el botón cambiaba el tema sin cambiar los colores.
+- Qué: `public/404.html`, para que un archivo inexistente responda 404 y no la portada con 200.
+- Por qué: al publicar, un navegador pidió el CSS nuevo antes de que llegara a todos los servidores de
+  Cloudflare, recibió la portada (HTML) y la guardó como el CSS. Solo quedaba el CSS crítico del
+  prerender, sin las reglas de `data-tema="oscuro"`. Quitar el CSS crítico (PR #10) dejó la página
+  sin estilos en ese navegador, así que se restituyó.
 - Termina cuando:
-  1. Ninguna página trae `media="print"` ni `onload`, y la CSP no tiene `'unsafe-hashes'`.
-  2. Pasan la suite, el build y `csp-check`.
-  3. En el Brave del usuario el botón pasa de claro a oscuro y de vuelta.
+  1. Un archivo inexistente (`/styles-NOEXISTE.css`) responde 404.
+  2. Las páginas siguen con el CSS crítico en línea y pasan la suite, el build y `csp-check`.
+  3. En el Brave del usuario, tras recargar, el botón pasa de claro a oscuro y de vuelta.
