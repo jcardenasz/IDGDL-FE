@@ -4,7 +4,6 @@
   --line: #DCE3EC; --line-strong: #C2CCD8; --ink: #0E2340; --muted: #435770; --link: #1B4F8F;
   --header: #EBF2FA; --error: #B42318; color-scheme: light;
   /* Bloques que en oscuro son azul noche: en claro, el mismo tono muy claro. */
-  --top: #D6E3F1; --top-ink: #44505F; --top-strong: #0E2340;
   --veil: rgba(226,235,246,.86); --hero-ink: #0E2340; --hero-sub: #2B3A4F;
   --band: #D6E3F1; --band-ink: #0E2340; --panel: #D6E3F1; --panel-ink: #0E2340; --panel-sub: #44505F;
   --pie: #D6E3F1; --pie-ink: #44505F; --pie-strong: #0E2340; --pie-line: #C2CCD8;
@@ -13,7 +12,6 @@
   --bg: #0B1628; --soft: #0F1E35; --card: #0B1628; --slot3: #172840;
   --line: #22354F; --line-strong: #34496A; --ink: #E3ECF7; --muted: #A3B1C6; --link: #8DB8E8;
   --header: #0E2340; --error: #FDA29B; color-scheme: dark;
-  --top: #0A1A30; --top-ink: #C9D4E3; --top-strong: #FFFFFF;
   --veil: rgba(14,35,64,.74); --hero-ink: #FFFFFF; --hero-sub: #DCE5F0;
   --band: #112746; --band-ink: #FFFFFF; --panel: #0E2340; --panel-ink: #FFFFFF; --panel-sub: #C9D4E3;
   --pie: #0E2340; --pie-ink: #C9D4E3; --pie-strong: #FFFFFF; --pie-line: #23406A;
