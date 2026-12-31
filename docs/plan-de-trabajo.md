@@ -83,3 +83,15 @@ Lo que espera una decisión de una persona, una línea cada una.
   3. Con «reducir movimiento» no hay animaciones y queda fijo el primer mensaje.
   4. Texto con contraste AA en los dos temas y la franja de la misma altura con cada mensaje en el celular.
   5. Pasan la suite y el build, y se ve bien en móvil y en escritorio, en los dos temas.
+
+### [ ] T18. El modo oscuro funciona en todos los navegadores
+
+- Qué: el CSS se carga con un `<link>` normal (`inlineCritical: false` en `angular.json`) y la CSP ya
+  no permite el `onload` que lo activaba (`'unsafe-hashes'`).
+- Por qué: Angular cargaba el CSS como `media="print"` y lo activaba con `onload`. En el Brave del
+  usuario ese `onload` no corre: solo quedaba el CSS crítico del prerender, sin las reglas de
+  `data-tema="oscuro"`, y el botón cambiaba el tema sin cambiar los colores.
+- Termina cuando:
+  1. Ninguna página trae `media="print"` ni `onload`, y la CSP no tiene `'unsafe-hashes'`.
+  2. Pasan la suite, el build y `csp-check`.
+  3. En el Brave del usuario el botón pasa de claro a oscuro y de vuelta.
