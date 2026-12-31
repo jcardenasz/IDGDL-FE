@@ -78,14 +78,15 @@ Lo que espera una decisión de una persona, una línea cada una.
 
 ### [ ] T17. Franja de anuncios más vistosa y con más tiempo por mensaje
 
-- Qué: franja amarilla de marca con degradado y brillo que pasa, ícono azul por mensaje, entrada con
-  desenfoque y una barra azul que marca el tiempo hasta el siguiente. Cada mensaje dura 8 s. Primer
-  mensaje: saludo de fin de año (quitarlo de `src/app/anuncios/mensajes.ts` a mediados de enero).
+- Qué: franja azul de marca con degradado y brillo que pasa, ícono ámbar por mensaje, entrada con
+  desenfoque y una barra ámbar que marca el tiempo hasta el siguiente. Cada mensaje dura 8 s. Un
+  mensaje `destacado` (saludo de fin de año) pasa a fondo dorado con chispas y dura 12 s. Quitar el
+  saludo de `src/app/anuncios/mensajes.ts` a mediados de enero.
 - Por qué: el usuario quiere destacar los anuncios en la franja (descartado un toast al abrir: tapa
   contenido en el celular y compite con la franja y el WhatsApp flotante).
 - Termina cuando:
   1. Cada mensaje dura 8 s; al pasar el mouse o enfocar se pausan el cambio y la barra.
-  2. Cada mensaje muestra su ícono; uno sin ícono se ve bien igual.
+  2. Cada mensaje muestra su ícono; uno sin ícono se ve bien igual. Solo el destacado es dorado.
   3. Con «reducir movimiento» no hay animaciones y queda fijo el primer mensaje.
   4. Texto con contraste AA en los dos temas y la franja de la misma altura con cada mensaje en el celular.
   5. Pasan la suite y el build, y se ve bien en móvil y en escritorio, en los dos temas.

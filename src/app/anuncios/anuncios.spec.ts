@@ -34,9 +34,24 @@ describe('Anuncios', () => {
     expect(fixture.nativeElement.querySelector('.barra')).not.toBe(first);
   });
 
+  it('highlights a featured message in gold for 12 seconds and only that one', () => {
+    const fixture = create();
+    const el: HTMLElement = fixture.nativeElement;
+    const featured = ANUNCIOS.findIndex((a) => a.destacado);
+    fixture.componentInstance.index.set(featured);
+    fixture.detectChanges();
+    expect(el.classList).toContain('fiesta');
+    expect(getComputedStyle(el.querySelector('.barra')!).animationDuration).toBe('12s');
+    fixture.componentInstance.index.set(ANUNCIOS.findIndex((a) => !a.destacado));
+    fixture.detectChanges();
+    expect(el.classList).not.toContain('fiesta');
+  });
+
   it('lasts 8 seconds per message and pauses the bar on hover', () => {
     const fixture = create();
     const el: HTMLElement = fixture.nativeElement;
+    fixture.componentInstance.index.set(ANUNCIOS.findIndex((a) => !a.destacado));
+    fixture.detectChanges();
     expect(getComputedStyle(el.querySelector('.barra')!).animationDuration).toBe('8s');
     el.querySelector('.franja')!.dispatchEvent(new Event('mouseenter'));
     fixture.detectChanges();
