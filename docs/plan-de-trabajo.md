@@ -75,3 +75,17 @@ Lo que espera una decisión de una persona, una línea cada una.
   1. Todas las páginas traen el JSON-LD válido (WebSite, Organization y dos Store) y `og:image` absoluto.
   2. `og:title` y `og:description` cambian con cada página.
   3. Pasan la suite y el build; tras publicar, la prueba de resultados enriquecidos no marca errores.
+
+### [ ] T17. Franja de anuncios más vistosa y con más tiempo por mensaje
+
+- Qué: franja amarilla de marca con degradado y brillo que pasa, ícono azul por mensaje, entrada con
+  desenfoque y una barra azul que marca el tiempo hasta el siguiente. Cada mensaje dura 8 s. Primer
+  mensaje: saludo de fin de año (quitarlo de `src/app/anuncios/mensajes.ts` a mediados de enero).
+- Por qué: el usuario quiere destacar los anuncios en la franja (descartado un toast al abrir: tapa
+  contenido en el celular y compite con la franja y el WhatsApp flotante).
+- Termina cuando:
+  1. Cada mensaje dura 8 s; al pasar el mouse o enfocar se pausan el cambio y la barra.
+  2. Cada mensaje muestra su ícono; uno sin ícono se ve bien igual.
+  3. Con «reducir movimiento» no hay animaciones y queda fijo el primer mensaje.
+  4. Texto con contraste AA en los dos temas y la franja de la misma altura con cada mensaje en el celular.
+  5. Pasan la suite y el build, y se ve bien en móvil y en escritorio, en los dos temas.
